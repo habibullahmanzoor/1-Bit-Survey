@@ -11,7 +11,7 @@
     <mxCell id="panel_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#b8b8b8;strokeWidth=3;arcSize=4;fontSize=13;" value="" vertex="1">
       <mxGeometry height="660" width="440" x="144" y="80" as="geometry" />
     </mxCell>
-    <mxCell id="title_a" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;strokeWidth=3;" value="(a) BitLinear — BitNet b1.58 (W1.58, A8)" vertex="1">
+    <mxCell id="title_a" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;strokeWidth=3;" value="(a) BitLinear: BitNet b1.58 (W1.58, A8)" vertex="1">
       <mxGeometry height="30" width="420" x="154" y="90" as="geometry" />
     </mxCell>
     <mxCell id="a_in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontStyle=1;fontSize=13;strokeWidth=3;" value="Input X (FP32/BF16)" vertex="1">
@@ -76,7 +76,7 @@
     <mxCell id="panel_b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#b8b8b8;strokeWidth=3;arcSize=4;fontSize=13;" value="" vertex="1">
       <mxGeometry height="660" width="440" x="597" y="80" as="geometry" />
     </mxCell>
-    <mxCell id="title_b" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;strokeWidth=3;" value="(b) H-BitLinear — BitNet v2 (W1.58, A4 Native)" vertex="1">
+    <mxCell id="title_b" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;strokeWidth=3;" value="(b) H-BitLinear: BitNet v2 (W1.58, A4 Native)" vertex="1">
       <mxGeometry height="30" width="420" x="607" y="90" as="geometry" />
     </mxCell>
     <mxCell id="b_in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontStyle=1;fontSize=13;strokeWidth=3;" value="Input X (FP32/BF16)" vertex="1">
@@ -136,7 +136,7 @@
     <mxCell id="panel_c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#b8b8b8;strokeWidth=3;arcSize=5;fontSize=13;" value="" vertex="1">
       <mxGeometry height="650" width="450" x="1050" y="80" as="geometry" />
     </mxCell>
-    <mxCell id="title_c" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;strokeWidth=3;" value="(c) BitNet a4.8 — Hybrid Quantization + Sparsify (Effective W1.58, A4)" vertex="1">
+    <mxCell id="title_c" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;strokeWidth=3;" value="(c) BitNet a4.8: Hybrid Quantization + Sparsify (W1.58, A4 Hybrid)" vertex="1">
       <mxGeometry height="40" width="430" x="1060" y="90" as="geometry" />
     </mxCell>
     <mxCell id="lane1_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;strokeWidth=3;" value="Lane 1: Well-Behaved Inputs&#xa;&lt;font&gt;(e.g., Attention Q/K/V, FF Gate/Up)&lt;/font&gt;" vertex="1">

@@ -7,29 +7,61 @@
 \pgfplotsset{compat=1.16}
 \begin{document}
 
-\definecolor{bitsAccent}{HTML}{D95F0E}
-\definecolor{bitsGray}{HTML}{94A3B8}
-\definecolor{bitsDark}{HTML}{334155}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.85\textwidth, height=8.4cm,
-  xlabel={bits per weight}, xlabel style={font=\small},
-  xmin=0.5, xmax=4.5, xmajorgrids, grid style={draw=black!10},
-  symbolic y coords={STBLLM,BiLLM,RaBiT,PB-LLM,PTQ1.61,{Native ternary},ARB-LLM},
-  ytick={STBLLM,BiLLM,RaBiT,PB-LLM,PTQ1.61,{Native ternary},ARB-LLM},
-  hide obscured y ticks=false, yticklabel style={font=\small}, y dir=reverse,
-  tick align=outside, axis line style={draw=black!45},
-  legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east, draw=black!30},
-  legend cell align=left,
-]
-\addplot[only marks, mark=*, mark size=2.2pt, color=bitsGray] coordinates {(1.08,BiLLM) (2.0,RaBiT)};
-\addlegendentry{reported (headline)}
-\addplot[only marks, mark=*, mark size=2.6pt, color=bitsDark] coordinates {(2.88,BiLLM) (2.02,RaBiT) (1.1,ARB-LLM) (1.61,PTQ1.61) (1.70,PB-LLM) (4.13,STBLLM)};
-\addlegendentry{effective (strict accounting)}
-\addplot[only marks, mark=*, mark size=2.8pt, color=bitsAccent] coordinates {(1.58,{Native ternary})};
-\addlegendentry{native ternary (genuine)}
-\draw[bitsGray] (axis cs:1.08,BiLLM) -- (axis cs:2.88,BiLLM);
-\draw[bitsGray] (axis cs:2.0,RaBiT) -- (axis cs:2.02,RaBiT);
-\end{axis}
+\definecolor{fblue}{HTML}{2F5F8F}
+\definecolor{forange}{HTML}{B5651D}
+\definecolor{fpale}{HTML}{C9D6E3}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize]
+\draw[black!12] (0.62,0.4) -- (0.62,-4.50);
+\node[text=black!60] at (0.62,-4.80) {1};
+\draw[black!12] (3.72,0.4) -- (3.72,-4.50);
+\node[text=black!60] at (3.72,-4.80) {2};
+\draw[black!12] (6.82,0.4) -- (6.82,-4.50);
+\node[text=black!60] at (6.82,-4.80) {3};
+\draw[black!12] (9.92,0.4) -- (9.92,-4.50);
+\node[text=black!60] at (9.92,-4.80) {4};
+\node at (5.27,-5.25) {bits per quantized weight};
+\node[anchor=east] at (-0.2,-0.00) {STBLLM};
+\draw[forange!70, line width=2pt, densely dotted] (0.15,-0.00) -- (10.32,-0.00);
+\fill[forange] (10.32,-0.00) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-0.00) {${<}1 \rightarrow$ 4.13};
+\node[anchor=east] at (-0.2,-0.60) {BiLLM};
+\draw[forange!70, line width=2pt] (0.87,-0.60) -- (6.45,-0.60);
+\draw[forange, line width=1pt, fill=white] (0.87,-0.60) circle (0.11);
+\fill[forange] (6.45,-0.60) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-0.60) {1.08 $\rightarrow$ 2.88};
+\node[anchor=east] at (-0.2,-1.20) {ARB-LLM};
+\draw[forange!70, line width=2pt] (0.87,-1.20) -- (5.30,-1.20);
+\draw[forange, line width=1pt, fill=white] (0.87,-1.20) circle (0.11);
+\fill[forange] (5.30,-1.20) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-1.20) {1.08 $\rightarrow$ 2.51};
+\node[anchor=east] at (-0.2,-1.80) {ICQuant};
+\draw[forange!70, line width=2pt] (3.72,-1.80) -- (4.65,-1.80);
+\draw[forange, line width=1pt, fill=white] (3.72,-1.80) circle (0.11);
+\fill[forange] (4.65,-1.80) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-1.80) {2.00 $\rightarrow$ 2.30};
+\node[anchor=east] at (-0.2,-2.40) {RaBiT};
+\draw[forange!70, line width=2pt] (3.72,-2.40) -- (3.78,-2.40);
+\draw[forange, line width=1pt, fill=white] (3.72,-2.40) circle (0.11);
+\fill[forange] (3.78,-2.40) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-2.40) {2.00 $\rightarrow$ 2.02};
+\node[anchor=east] at (-0.2,-3.00) {Ternary, I2\_S};
+\draw[forange!70, line width=2pt] (2.42,-3.00) -- (3.72,-3.00);
+\draw[forange, line width=1pt, fill=white] (2.42,-3.00) circle (0.11);
+\fill[forange] (3.72,-3.00) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-3.00) {1.58 $\rightarrow$ 2.00};
+\node[anchor=east] at (-0.2,-3.60) {PTQ1.61};
+\draw[forange!70, line width=2pt] (2.48,-3.60) -- (2.51,-3.60);
+\draw[forange, line width=1pt, fill=white] (2.48,-3.60) circle (0.11);
+\fill[forange] (2.51,-3.60) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-3.60) {1.60 $\rightarrow$ 1.61};
+\node[anchor=east] at (-0.2,-4.20) {Ternary, TQ1};
+\draw[forange!70, line width=2pt] (2.42,-4.20) -- (2.48,-4.20);
+\draw[forange, line width=1pt, fill=white] (2.42,-4.20) circle (0.11);
+\fill[forange] (2.48,-4.20) circle (0.12);
+\node[anchor=west, text=black!70] at (11.00,-4.20) {1.58 $\rightarrow$ 1.60};
+\draw[forange, line width=1pt, fill=white] (0.2,0.85) circle (0.11);
+\node[anchor=west] at (0.4,0.85) {nominal};
+\fill[forange] (2.4,0.85) circle (0.12);
+\node[anchor=west] at (2.6,0.85) {stored, with overhead};
 \end{tikzpicture}
 \end{document}

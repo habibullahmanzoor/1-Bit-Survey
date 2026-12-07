@@ -1,7 +1,7 @@
 \begin{landscape}
 \begingroup\footnotesize\setlength{\tabcolsep}{4pt}\hbadness=10000 \hfuzz=2pt \emergencystretch=3em
 \begin{longtable}{p{3.2cm} p{1cm} p{1.9cm} p{2.2cm} p{2.2cm} p{1.3cm} p{2.2cm} p{2.1cm} p{2.5cm}}
-\caption{Classification of the surveyed corpus on the taxonomy axes. Weight type, training paradigm, and quantized components each partition the corpus; their counts sum to 140. \emph{Evidence basis} gives venue (\emph{preprint} if not peer reviewed) and independent-check status (\emph{ext.\ repro} for an external one); it is not a graded score. In the cells: \emph{n/a} = axis does not apply; \emph{NA} = not applicable (activation-bit/systems-layer); \emph{NR} = not reported; \emph{var} = a range rather than one value.}\label{tab:classification}\\
+\caption{Classification of the surveyed corpus on the taxonomy axes. Weight type, training paradigm, and quantized components each partition the corpus; their counts sum to 150. \emph{Evidence basis} gives venue (\emph{preprint} if not peer reviewed) and independent-check status (\emph{ext.\ repro} for an external one); it is not a graded score. In the cells: \emph{n/a} = axis does not apply; \emph{NA} = not applicable (activation-bit/systems-layer); \emph{NR} = not reported; \emph{var} = a range rather than one value.}\label{tab:classification}\\
 \toprule Reference & Year & Weight type & Training paradigm & Components quantized & Act. bits & Systems layer & Modality & Evidence basis \\ \midrule \endfirsthead
 \toprule Reference & Year & Weight type & Training paradigm & Components quantized & Act. bits & Systems layer & Modality & Evidence basis \\ \midrule \endhead
 \bottomrule \endfoot
@@ -60,7 +60,7 @@
 \citet{Liu2025-ParetoQ} & 2025 & mixed-partial & QAT-finetune & W & 16 & algorithm & theory/\allowbreak{}text-decoder & Neur\allowbreak{}IPS +\allowbreak{} ext. repro \\
 \citet{Panferov2025-QuEST} & 2025 & binary & QAT-finetune & W+\allowbreak{}A & 1 & algo+\allowbreak{}kernel & text-decoder & ICML \\
 \citet{Oh2025-TSAR} & 2025 & ternary & systems & NA & NA & kernel+\allowbreak{}hw & systems & DATE26 \\
-\citet{Tabesh2025-CAGE} & 2025 & mixed-partial & QAT-finetune & W+\allowbreak{}A & 3 & algorithm & text-decoder & MLSys26 \\
+\citet{MiniCPM2025-MiniCPM4} & 2025 & ternary & continual-QAT & W & 16 & algorithm & text-decoder & preprint \\
 \citet{Xu2025-TeLLMe} & 2025 & ternary & systems & NA & NA & hardware & systems & preprint \\
 \citet{Chen2025-TerEffic} & 2025 & ternary & systems & NA & NA & hardware & systems & preprint \\
 \citet{Tu2025-Rethink1bitOpt} & 2025 & binary & continual-QAT & W & 16 & algorithm & text-decoder & ICML26 \\
@@ -145,6 +145,16 @@
 \citet{Lin2026-VitaLLM} & 2026 & ternary & systems & NA & NA & hardware & systems & preprint \\
 \citet{Kang2026-BitTP} & 2026 & ternary & QAT-finetune & W & 16 & algorithm & robotics & preprint \\
 \citet{Abdalla2026-SAGEPTQ} & 2026 & mixed-partial & PTQ & W & 16 & algorithm & text-decoder & preprint \\
+\citet{Zhu2025-Squeeze10} & 2025 & mixed-partial & PTQ & W & 16 & algorithm & text-decoder & preprint \\
+\citet{Bhatnagar2025-LUQ} & 2025 & mixed-partial & PTQ & W & 16 & algorithm & VLM & TMLR26 \\
+\citet{Abdelmaksoud2025-ADiP} & 2025 & ternary & systems & NA & NA & hardware & systems & IEEE-OJSSCS \\
+\citet{Abdelmaksoud2026-DLegion} & 2026 & ternary & systems & NA & NA & hardware & systems & preprint \\
+\citet{Parvathy2026-SPARQLe} & 2026 & ternary & systems & NA & NA & hardware & systems & preprint \\
+\citet{Shi2026-OpenPangu} & 2026 & n/\allowbreak{}a & analysis & W & var & algorithm & analysis & preprint \\
+\citet{Abreu2025-Loihi2} & 2025 & ternary & systems & NA & NA & hardware & systems & preprint \\
+\citet{Shinde2026-DFSSM} & 2026 & mixed-partial & QAT-finetune & W & NR & algo+\allowbreak{}kernel & SSM & preprint \\
+\citet{Shiratsuchi2025-ReservoirMMF} & 2025 & ternary & native-scratch & W+\allowbreak{}A & 8 & algorithm & text-decoder & preprint \\
+\citet{Wang2026-MemeBQ} & 2026 & binary & PTQ & W & 16 & algorithm & text-decoder & AAAI26 \\
 \end{longtable}
 \endgroup
 \end{landscape}

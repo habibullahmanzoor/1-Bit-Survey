@@ -1,0 +1,12 @@
+{
+ "peak_working_set_gib": 1.1894493103027344,
+ "peak_private_gib": 1.3643455505371094,
+ "peak_commit_gib": 1.3644065856933594,
+ "rc": 0,
+ "model": "bitnet_i2s",
+ "mmap": 0,
+ "repeat": 1,
+ "busy_before_pct": 3.9746917585983126,
+ "quiet": true,
+ "file_gib": 1.1062261462211609
+}

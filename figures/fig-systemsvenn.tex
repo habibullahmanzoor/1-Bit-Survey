@@ -7,23 +7,46 @@
 \pgfplotsset{compat=1.16}
 \begin{document}
 
-\definecolor{vennAlgo}{HTML}{2166AC}
-\definecolor{vennKernel}{HTML}{D95F0E}
-\definecolor{vennHW}{HTML}{1BAF7A}
-\begin{tikzpicture}[font=\small]
-\draw[fill=vennAlgo, opacity=0.32, draw=vennAlgo!70!black, thick] (-1,1) circle (1.8);
-\draw[fill=vennKernel, opacity=0.32, draw=vennKernel!70!black, thick] (1,1) circle (1.8);
-\draw[fill=vennHW, opacity=0.32, draw=vennHW!70!black, thick] (0,-0.9) circle (1.8);
-\node[font=\bfseries] at (-2.5,2.7) {algorithm};
-\node[font=\bfseries] at (2.5,2.7) {kernel};
-\node[font=\bfseries] at (0,-3.0) {hardware};
-\node at (-2.1,1.9) {95};
-\node at (2.1,1.9) {7};
-\node at (0,-2.3) {16};
-\node at (0,1.55) {10};
-\node at (-1.05,-0.55) {0};
-\node at (1.05,-0.55) {3};
-\node[font=\bfseries] at (0,0.35) {5};
-\node[font=\scriptsize] at (0,-4.0) {(4 survey works with no systems-stack contribution are not pictured)};
+\definecolor{fblue}{HTML}{2F5F8F}
+\definecolor{forange}{HTML}{B5651D}
+\definecolor{fpale}{HTML}{C9D6E3}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize]
+\node[anchor=base west, rotate=65, font=\footnotesize\bfseries] at (-0.10,0.35) {Algorithm};
+\node[anchor=base west, rotate=65, font=\footnotesize\bfseries] at (0.52,0.35) {Kernel};
+\node[anchor=base west, rotate=65, font=\footnotesize\bfseries] at (1.14,0.35) {Hardware};
+\fill[fblue] (0.00,-0.00) circle (0.14);
+\fill[black!13] (0.62,-0.00) circle (0.14);
+\fill[black!13] (1.24,-0.00) circle (0.14);
+\fill[fblue] (2.1,-0.20) rectangle (10.90,0.20);
+\node[anchor=west] at (10.98,-0.00) {100};
+\fill[black!13] (0.00,-0.62) circle (0.14);
+\fill[black!13] (0.62,-0.62) circle (0.14);
+\fill[fblue] (1.24,-0.62) circle (0.14);
+\fill[fblue] (2.1,-0.82) rectangle (3.86,-0.42);
+\node[anchor=west] at (3.94,-0.62) {20};
+\draw[fblue, line width=1.2pt] (0.00,-1.24) -- (0.62,-1.24);
+\fill[fblue] (0.00,-1.24) circle (0.14);
+\fill[fblue] (0.62,-1.24) circle (0.14);
+\fill[black!13] (1.24,-1.24) circle (0.14);
+\fill[fblue] (2.1,-1.44) rectangle (3.07,-1.04);
+\node[anchor=west] at (3.15,-1.24) {11};
+\fill[black!13] (0.00,-1.86) circle (0.14);
+\fill[fblue] (0.62,-1.86) circle (0.14);
+\fill[black!13] (1.24,-1.86) circle (0.14);
+\fill[fblue] (2.1,-2.06) rectangle (2.72,-1.66);
+\node[anchor=west] at (2.80,-1.86) {7};
+\draw[fblue, line width=1.2pt] (0.00,-2.48) -- (1.24,-2.48);
+\fill[fblue] (0.00,-2.48) circle (0.14);
+\fill[fblue] (0.62,-2.48) circle (0.14);
+\fill[fblue] (1.24,-2.48) circle (0.14);
+\fill[fblue] (2.1,-2.68) rectangle (2.54,-2.28);
+\node[anchor=west] at (2.62,-2.48) {5};
+\draw[fblue, line width=1.2pt] (0.62,-3.10) -- (1.24,-3.10);
+\fill[black!13] (0.00,-3.10) circle (0.14);
+\fill[fblue] (0.62,-3.10) circle (0.14);
+\fill[fblue] (1.24,-3.10) circle (0.14);
+\fill[fblue] (2.1,-3.30) rectangle (2.36,-2.90);
+\node[anchor=west] at (2.44,-3.10) {3};
+\node[anchor=base west, font=\footnotesize\bfseries] at (2.1,0.35) {Works};
 \end{tikzpicture}
 \end{document}

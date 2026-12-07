@@ -17,7 +17,7 @@ Perplexity is WikiText-2 unless noted. "ZS avg" = mean zero-shot over that paper
 | BitNet a4.8 | Wang2024-BitNetA48 | ternary | W1.58A4 hybrid + 3-bit KV | 1.58 | ~= b1.58 avg (std err 1.06 %) | 55 % params active; INT4 kernels; 3-bit KV negligible loss | 4 |
 | BitNet v2 | Wang2025-BitNetV2 | ternary | W1.58A8 / native A4 (Hadamard) | 1.58 | +0.16 / 0.49 / 0.61 % avg over b1.58 @1.3 / 3 / 7B; native A4 > a4.8 downstream @3-7B; > QuaRot / SpinQuant @W1.58A4 | native 4-bit compute path | 5 |
 | Spectra / TriLM | Kaushal2024-Spectra | ternary | W1.58A16, 300B tok | 1.58 | TriLM 3.9B matches FloatLM 3.9B across suite (higher ppl); > QuantLM & FloatLM per-bit @>1B | ~6x smaller in bits; max speedup plateau ~10x (vs 4x INT4); toxicity == FloatLM 3.9B | 5 |
-| Spectra 1.1 | Vaidhya2025-Spectra11 | ternary | W1.58, up to 1.2T tok | 1.6 (TQ1) / 2.0 (TQ2) | > Spectra @ matched size (MMLU); data > params | TriRun GPU 4.9x e2e @70B (L40S), ~78x layer high-batch; CPU TQ1/TQ2 packing on M4 | 5 |
+| Spectra 1.1 | Vaidhya2025-Spectra11 | ternary | W1.58, up to 1.2T tok | 1.6 (TQ1) / 2.0 (TQ2) | > Spectra @ matched size (MMLU); data > params | TriRun GPU 4.9x e2e @70B (L40S), 7-8x ternary layer high-batch; CPU TQ1/TQ2 packing on M4 | 5 |
 | MatMul-free LM | Zhu2024-MatmulFree | ternary | W1.58A8, GLA (no attn matmul) | 1.58 | ~= Transformer++ up to 2.7B; gap narrows with scale | −61 % training mem; >10x inference mem; FPGA + neuromorphic impl | 5 |
 | FBI-LLM | Ma2024-FBILLM | binary | W1A16 (AR distillation) | 1.0 | ~ matches FP16 ppl @130M / 1.3B / 7B | fully-open models + data | 4 |
 | Bi-Mamba | Tang2024-BiMamba | binary | W1A16 SSM (AR distillation) | 1.0 | ~= FP16 @780M / 1.3B / 2.7B; > PTB-Mamba & BAT-Transformer | linear-complexity low-bit | 4 (TMLR) |

@@ -1,42 +1,38 @@
 # 12. Conclusion
 
-Native 1-bit and 1.58-bit large language models have moved, in three years, from a
-single proof of concept to a coherent research program, with an open 2B-parameter model,
-a CPU inference stack, a first wave of custom-silicon proposals, and extensions into
-embeddings, speech, vision-language-action models, mixture-of-experts, and state-space
-models; the defining idea is not aggressive compression but a change of arithmetic, since
-when every weight is ternary the matrix multiplication becomes an addition, and the
-questions that follow, how to train through the discrete constraint, how far activation
-precision can drop, and what the ideal hardware looks like, are different in kind from
-those of four-bit quantization. We surveyed the 135 open-access works of that program on
-a five-axis taxonomy and re-tabulated their reported numbers in consistent columns under
-one effective-bits accounting, then re-evaluated the two central claims ourselves. In a
-controlled comparison from open matched checkpoints, native ternary against FP16 at the
-same 2.4-billion parameters, tokenizer, and training data, the two came within 0.6 points
-on a seven-task zero-shot mean, with the ternary model's perplexity about 14% higher:
-downstream parity with a worse language-modeling loss. Post-hoc 4-bit quantization of a
-full-precision model lost more of that suite, and a 1.58-bit model at the
-one-billion-parameter scale, on a checkpoint pair whose training match is undocumented,
-lost far more; that pattern is consistent with, but too thin a basis on its own to
-establish, a scale dependence for the parity result, and whether it holds above the
-measured regime is still open. The efficiency result cuts the other way: on the one x86 machine we tested, the flagship
-1-bit model held no advantage in decode speed, on-disk size, or per-token energy over an
-ordinary 4-bit quantization of the full-precision baseline, and stayed only level with it
-on the accuracy tasks we could check, leaving a 24-to-27% smaller resident set as the only
-advantage that remained. The paradigm's efficiency argument at this scale therefore
-stands on the comparison with half precision and with an 8-bit baseline, not with the
-tested 4-bit builds, and whether it recovers against those on a GPU, or against a
-production 4-bit kernel generally, is the open question that Section 10.7 lays out; that the
-reference CPU runtime does not even run the flagship model correctly as documented,
-without a one-line source fix, says the same thing from the software side, since the open
-deployment path is not yet mature. The paradigm's promise is thus a change of arithmetic
-that current commodity software and hardware do not yet cash in, and the open problems
-that remain are concrete: whether native 1.58-bit training reaches full-precision parity
-at frontier scale and token budgets is untested and is the most important missing
-experiment in the field, and training stability at frontier scale, the
-activation-precision floor below four bits, a convergence theory for straight-through
-training, and, above all, the absence of any shipping processor with a ternary
-matrix-multiplication primitive are the barriers between the current results and a future
-in which 1-bit models are a default rather than a curiosity. The evidence so far is that
-the paradigm is real; whether it becomes standard depends on co-design work that, for the
-most part, has not yet been done.
+In three years, native 1-bit and 1.58-bit large language models have grown from a
+single proof of concept into a coherent research program. It now includes an open
+2B-parameter model, a CPU inference stack, early custom-chip proposals, and extensions to
+embeddings, speech, vision-language-action, mixture-of-experts, and state-space models.
+Its defining idea is a change of arithmetic rather than stronger compression. When every
+weight is ternary, matrix multiplication becomes addition. This raises questions that
+differ in kind from those of four-bit quantization: how to train through a discrete
+constraint, how far activation precision can fall, and what the ideal hardware looks like.
+We surveyed 145 open-access works on a five-axis taxonomy, re-tabulated their reported
+numbers in consistent columns, and re-evaluated accuracy and efficiency ourselves. In our
+accuracy comparison of matched Spectra models, native ternary was not shown to match FP16
+within 1 point on a seven-task zero-shot mean at any of the four sizes. Its shortfall
+exceeded this margin at 1.1, 1.5, and 2.4 billion parameters. At 3.9 billion the gap was
+0.6 points and the result was inconclusive. Three limits apply: the margin was set after
+the 2.4-billion results were known, each size has only one trained model per format, and
+at 2.4 billion the conclusion depends on using length-normalized accuracy. The gap and the
+perplexity penalty were smaller at 3.9 billion, so it remains open whether larger models
+close the difference. GPTQ 4-bit models from the same suite, which use more bits per
+weight, stayed closer to FP16. On the one x86 laptop we tested, the released flagship file
+decoded 2.2 to 2.4 times as fast as a half-precision build of a smaller baseline model. It
+showed no advantage in decode speed or file size over three 4-bit builds of that baseline,
+and it used less memory than they did only with memory-mapped loading. Storing its 16-bit
+embedding in 8 bits, with no other change, gave a file that was smaller than those builds,
+used less memory, and was at least as fast, at a cost of 0.33 points on the seven-task
+mean. A conclusion about 1-bit efficiency can therefore depend on how the file is packaged
+as much as on the weights. The released file also scored 3.91 points above the 4-bit
+k-quant file on the same mean, although these are two different models. Throughput on this
+hybrid-core processor was repeatable only when the process was bound to the performance
+cores, and the reference CPU runtime needed a one-line, model-specific fix before it ran
+the flagship model correctly. Overall, the evidence supports a working approach with large
+reported savings over half precision, but not an unqualified claim of parity at the sizes
+we tested. The main open problems are whether native 1.58-bit training reaches
+full-precision accuracy with more parameters and training tokens, whether training stays
+stable at the largest scales, how low activation precision can go below four bits, how to
+prove that straight-through training converges, and how much benefit hardware with a
+ternary matrix-multiplication instruction would deliver.

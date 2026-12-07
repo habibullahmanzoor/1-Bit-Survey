@@ -1,6 +1,6 @@
 # 2. Background and Preliminaries
 
-## 2.1 Number formats and effective bits per weight
+## 2.1 Number formats and bit-widths
 
 A dense linear layer multiplies an input vector by a weight matrix to produce an
 output vector, and that weight matrix is stored in some numeric format. Full-precision
@@ -16,19 +16,21 @@ packed schemes that approach the information bound [Kaushal2024-Spectra],
 
 The reported number of bits per weight is not always the nominal code width. Partial
 schemes keep a small fraction of salient columns in higher precision: BiLLM reports
-about 1.08 effective bits and PB-LLM a tunable figure above one [Huang2024-BiLLM],
+about 1.08 bits by its own count and PB-LLM a tunable figure above one [Huang2024-BiLLM],
 [Shang2023-PBLLM]. Structural-sparsity schemes push below one bit by storing only the
 nonzero ternary positions [Dong2024-STBLLM], [Lee2025-LittleBit]. Packing choices for
 ternary weights trade a fraction of a bit against kernel speed [Vaidhya2025-Spectra11],
-[Huang2026-Sherry]. A consistent effective-bits accounting, defined as the code width
-plus the per-weight amortized cost of scales, masks, and codebooks, is therefore a
-prerequisite for comparing methods; Section 8 adopts one.
+[Huang2026-Sherry]. Comparing methods therefore requires keeping three quantities apart. The first is the
+nominal code width, or information content, of a weight. The second is the number of bits
+actually stored for each quantized weight, including packing and a share of the cost of
+scales, masks, and codebooks. The third is the size of the whole model, which also counts
+the embedding, the output head, and anything else left in higher precision. Section 3.3 states how each is used.
 
-The benefit of a small integer code width is memory and bandwidth. A 2B-parameter model occupies four
-to five GB in BF16 and about 0.4 GB with ternary weights in a non-embedding accounting,
-and because the decode step is memory-bound, it speeds up in roughly the same proportion
-[Ma2025-BitNet2B4T]; Section 10.4 measures the fuller resident-memory figure once the
-embedding and runtime buffers are counted too. The second benefit is arithmetic. With each weight restricted to
+The first benefit of a small code width is lower memory use and bandwidth. A 2B-parameter
+model takes four to five GB in BF16 and about 0.4 GB with ternary weights, not counting
+the embedding. Because decoding is limited by memory, it speeds up in roughly the same
+proportion [Ma2025-BitNet2B4T]. Section 10.4 measures total resident memory, including the
+embedding and runtime buffers. The second benefit is arithmetic. With each weight restricted to
 -1, 0, or +1, the per-weight multiplication becomes a conditional add or subtract, so the
 inner product reduces to a masked accumulation [Malekar2024-MatmulOrNot].
 
@@ -45,20 +47,19 @@ directly binarized BERT too rugged to optimize and instead initializes the model
 splitting a trained half-width ternary network [Bai2021-BinaryBERT]. BiBERT identifies
 information loss in the forward pass and gradient-direction mismatch in the backward
 pass as the two failure modes, and addresses them with an information-preserving
-attention operator and a direction-matching distillation loss [Qin2022-BiBERT]. Three
-lessons carried into the LLM era: a full-precision shadow weight is what makes
-gradient-based training of a discrete variable work; ternary is markedly easier to
-optimize than binary; and distillation from a full-precision teacher is often what
-closes the last accuracy gap.
+attention operator and a direction-matching distillation loss [Qin2022-BiBERT]. Three lessons carried over to LLMs. First, a full-precision shadow weight is what makes
+gradient-based training of discrete values work. Second, ternary is much easier to
+optimize than binary. Third, distillation from a full-precision teacher is often what
+closes the remaining accuracy gap.
 
 ## 2.3 The straight-through estimator and its pathologies
 
-The quantizer, which maps a full-precision weight to its quantized code, is piecewise
-constant, so its gradient is zero almost everywhere and training cannot back-propagate
-through it. The straight-through estimator (STE) replaces that gradient with the
-identity, often clipped to the quantizer's input range, so that the forward pass sees
-the quantized value while the backward pass updates the shadow weight as if the
-quantizer were absent [Bengio2013-STE] (Fig. [fig:ste]).
+The quantizer maps a full-precision weight to a quantized code. It is a step function, so
+its gradient is zero almost everywhere and training cannot back-propagate through it. The
+straight-through estimator (STE) treats the quantizer as the identity in the backward
+pass, often only within a clipping range. The forward pass therefore uses the quantized
+value, while the backward pass updates the shadow weight as if the quantizer were absent
+[Bengio2013-STE] (Fig. [fig:ste]).
 Practically all native 1-bit training uses a scaled STE. BitNet's `BitLinear` layer
 centers the weights and divides by their mean absolute value before applying the sign
 function, quantizes activations to INT8 per token, and applies the STE through both
@@ -66,15 +67,14 @@ function, quantizes activations to INT8 per token, and applies the STE through b
 rule [Ma2024-BitNetB158], and small-model studies find the median a more
 outlier-robust divisor [Nielsen2024-Reloaded].
 
-The STE is biased, and the bias manifests as slow convergence and instability that
-worsen as the bit-width decreases. Recent work treats the estimator itself as the
-object of study. CAGE adds a curvature-aware correction term derived from a
-multi-objective view of quantization-aware training (QAT) and proves convergence in the
-smooth non-convex setting [Tabesh2025-CAGE]. QuEST fits the weight and activation
-distributions with a Hadamard normalization and an MSE-optimal grid, and it introduces
-a trust gradient that minimizes the error between the quantized-state gradient and the
-true gradient, reporting stable training down to one-bit weights and activations
-[Panferov2025-QuEST]. A further line augments the STE with zeroth-order information
+The STE is biased. This bias causes slow convergence and instability, which become worse
+as the bit-width decreases. Recent work treats the estimator itself as the
+object of study. CAGE adds a correction term based on curvature, derived by treating quantization-aware
+training (QAT) as a multi-objective problem, and proves convergence for smooth non-convex
+objectives [Tabesh2025-CAGE]. QuEST normalizes weights and activations with a Hadamard transform and fits them to a grid
+that minimizes mean squared error. It also introduces a "trust gradient" that keeps the
+gradient used in training close to the true gradient, and reports stable training down to
+one-bit weights and activations [Panferov2025-QuEST]. A further line augments the STE with zeroth-order information
 [Anon2025-STE-ZerothOrder]. An orthogonal alternative removes the STE entirely: Direct
 Quantized Training keeps only low-precision weights and uses stochastic rounding to
 carry information between steps, eliminating the shadow copy and its memory cost
@@ -91,13 +91,13 @@ The first is activation outliers. A small number of channels in the attention ou
 and in the feed-forward down-projection carry values one to two orders of magnitude
 larger than the rest. Quantizing weights to roughly one bit sharply increases
 sensitivity to these outliers, so most 1-bit-weight methods keep activations at INT8
-[Ma2024-BitNetB158]. Two routes go lower. The first is a hybrid scheme: BitNet a4.8 uses
-INT4 for the attention and feed-forward inputs but keeps 8 bits for the outlier-heavy
-intermediate states, which it sparsifies first, reaching an effective W1.58A4
-configuration with only 55% of parameters active and a three-bit KV cache
-[Wang2024-BitNetA48]. The second is rotation: the `H-BitLinear` layer of BitNet v2
-applies an online Hadamard transform that spreads outlier energy across coordinates
-before quantization, which enables native four-bit activations [Wang2025-BitNetV2].
+[Ma2024-BitNetB158]. Two routes go lower. The first is a hybrid scheme. BitNet a4.8 uses INT4 for the attention
+and feed-forward inputs, but keeps 8 bits for the intermediate states that contain many
+outliers, after sparsifying them. The result is a W1.58A4 model with only 55% of
+parameters active and a three-bit KV cache [Wang2024-BitNetA48]. The second route is
+rotation. The `H-BitLinear` layer of BitNet v2 applies a Hadamard transform that spreads
+large values across all coordinates before quantization, which makes native four-bit
+activations possible [Wang2025-BitNetV2].
 Learnable and data-adaptive rotations generalize the fixed Hadamard [Zagitov2026-HARP],
 [Zhao2026-TWLA], [Zhao2026-BWLA], and the same idea drives several post-training routes
 toward one-bit weights.
@@ -112,19 +112,20 @@ quantization strength mitigate them [Nielsen2025-ContinualQAT].
 
 ## 2.5 Scaling behavior
 
-Whether the full-precision parity of BitNet b1.58 is a genuine scaling property or an
-artifact of limited training-token budgets is contested, and it is central to the open
-problems of Section 11. Precision-aware scaling laws model low-precision training as a
-reduction of the effective parameter count and predict that post-training quantization
-degrades further as the amount of pre-training data increases
+It is disputed whether the parity of BitNet b1.58 with full precision holds at larger
+scales or results from limited training data. This question is central to the open
+problems of Section 11. Precision-aware scaling laws treat low-precision training as a
+reduction in the effective number of parameters, and predict that post-training
+quantization loses more accuracy as pre-training data increases
 [Kumar2024-ScalingLawsPrecision], [Ouyang2024-QiDScaling]. Against this, native ternary
 suites show ternary models overtaking quantized and even full-precision models on a
 bits-for-bits basis beyond about 1B parameters, with gains that grow when training data
 rather than parameter count is scaled [Kaushal2024-Spectra], [Vaidhya2025-Spectra11].
-ParetoQ unifies one-bit to four-bit QAT in a single framework and reports a learning
-transition between two and three bits, below which the representations reorganize
-substantially; ternary, two-bit, and three-bit quantization occupy a comparable
-size-accuracy frontier that generally beats four-bit and binary [Liu2025-ParetoQ].
+ParetoQ studies one-bit to four-bit QAT in one framework. It reports a change in learning
+behavior between two and three bits, below which the weights are reorganized
+substantially. It also finds that ternary, two-bit, and three-bit models offer a similar
+trade-off between size and accuracy, generally better than four-bit and binary
+[Liu2025-ParetoQ].
 Theory has begun to catch up: a kernel-limit analysis establishes a scaling law for
 1-bit networks [Daliri2024-Theory1bit], and precision-expressivity trade-offs are being
 formalized [Anon2026-EveryBitCounts], [Anon2026-ExpressivePowerWQ].
@@ -137,9 +138,9 @@ HellaSwag, WinoGrande, PIQA, OpenBookQA, and BoolQ, usually reported as an avera
 for instruction-tuned models at the 2B scale, MMLU, GSM8K, and HumanEval or HumanEval+.
 On the systems side: decode throughput in tokens per second and time per output token;
 prefill latency and time to first token; peak resident memory; and energy per token or
-per inference. Cross-paper comparison is complicated by different harness versions,
-prompt formats, and few-shot counts, and, on the efficiency side, by different
-hardware, thread counts, and baselines, such as FP16 against INT8, or a general
-inference framework against a custom kernel. Section 8 states the effective-bits
-convention and the axes used to place these results on one scale, and Section 10
+per inference. Comparing papers is difficult because they use different evaluation software, prompt
+formats, and numbers of examples. Efficiency results also differ in hardware, thread
+count, and baseline, for example FP16 or INT8, and a general inference framework or a
+custom kernel. Section 3.3 defines the three bit-width quantities, Section 8 gives the
+axes used to place these results side by side, and Section 10
 reports independently measured values for a subset.

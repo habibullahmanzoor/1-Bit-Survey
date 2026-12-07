@@ -44,3 +44,10 @@ Thumbs.db
 ~$*
 tmp/
 .claude/
+
+# === never published ===
+cover-letter.*
+# caches, test runs and compiled binaries
+repro/logs/**/*.db
+repro/logs/smoke/
+repro/**/*.exe

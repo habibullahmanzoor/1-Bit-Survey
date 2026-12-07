@@ -65,7 +65,7 @@ ROWS = [
     ("Theory &\nscaling analysis", {
         "2023": [],
         "2024": ["Scaling Laws for Precision", "QiD (undertrained-LLM favoring)", "theory of 1-bit NNs"],
-        "2025": ["QuEST (stable W1A1)", "CAGE (curvature-aware STE)", "ParetoQ (unified 1-4 bit)"],
+        "2025": ["QuEST (stable W1A1)", "BitCPM4 (QAT from FP init)", "ParetoQ (unified 1-4 bit)"],
         "2026 H1": ["“Fitting is not enough” (smoothness)", "extreme-low-bit reasoning failure modes"],
     }),
 ]

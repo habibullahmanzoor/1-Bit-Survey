@@ -1,0 +1,24 @@
+TL2 build attempt, 2026-12-07: microsoft/BitNet 0b341e5, llama.cpp submodule 390c307, x86-64, clang 19.1.5, Windows.
+Copy of the patched tree; kernels generated with
+  utils/codegen_tl2.py --model bitnet_b1_58-3B --BM 160,320,320 --BK 96,96,96 --bm 32,32,32   (as setup_env.py does for BitNet-b1.58-2B-4T)
+configured with -DBITNET_X86_TL2=ON -DBUILD_SHARED_LIBS=OFF; targets llama-bench, llama-perplexity.
+
+Link errors:
+[237/241] Linking CXX static library 3rdparty\llama.cpp\common\llama-common.lib
+[238/241] Linking CXX static library 3rdparty\llama.cpp\tools\perplexity\llama-perplexity-impl.lib
+[239/241] Linking CXX static library 3rdparty\llama.cpp\tools\llama-bench\llama-bench-impl.lib
+[240/241] Linking CXX executable bin\llama-perplexity.exe
+FAILED: bin/llama-perplexity.exe 
+C:\WINDOWS\system32\cmd.exe /C "cd . && C:\PROGRA~1\MIB055~1\2022\COMMUN~1\VC\Tools\Llvm\x64\bin\CLANG_~1.EXE -nostartfiles -nostdlib -O3 -DNDEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrt -Xlinker /subsystem:console  -fuse-ld=lld-link 3rdparty/llama.cpp/tools/perplexity/CMakeFiles/llama-perplexity.dir/main.cpp.obj -o bin\llama-perplexity.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:3rdparty\llama.cpp\tools\perplexity\llama-perplexity.lib -Xlinker /pdb:bin\llama-perplexity.pdb -Xlinker /version:0.0   3rdparty/llama.cpp/tools/perplexity/llama-perplexity-impl.lib  3rdparty/llama.cpp/common/llama-common.lib  3rdparty/llama.cpp/common/llama-common-base.lib  3rdparty/llama.cpp/vendor/cpp-httplib/cpp-httplib.lib  -lws2_32.lib  3rdparty/llama.cpp/src/llama.lib  3rdparty/llama.cpp/ggml/src/ggml.lib  3rdparty/llama.cpp/ggml/src/ggml-cpu.lib  3rdparty/llama.cpp/ggml/src/ggml-base.lib  "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/lib/x64/libomp.lib"  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+lld-link: error: undefined symbol: ggml_bitnet_mul_mat
+>>> referenced by ggml-cpu.lib(ggml-cpu.c.obj):(ggml_compute_forward_mul_mat)
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+[241/241] Linking CXX executable bin\llama-bench.exe
+FAILED: bin/llama-bench.exe 
+C:\WINDOWS\system32\cmd.exe /C "cd . && C:\PROGRA~1\MIB055~1\2022\COMMUN~1\VC\Tools\Llvm\x64\bin\CLANG_~1.EXE -nostartfiles -nostdlib -O3 -DNDEBUG -D_DLL -D_MT -Xclang --dependent-lib=msvcrt -Xlinker /subsystem:console  -fuse-ld=lld-link 3rdparty/llama.cpp/tools/llama-bench/CMakeFiles/llama-bench.dir/main.cpp.obj -o bin\llama-bench.exe -Xlinker /MANIFEST:EMBED -Xlinker /implib:3rdparty\llama.cpp\tools\llama-bench\llama-bench.lib -Xlinker /pdb:bin\llama-bench.pdb -Xlinker /version:0.0   3rdparty/llama.cpp/tools/llama-bench/llama-bench-impl.lib  3rdparty/llama.cpp/common/llama-common.lib  3rdparty/llama.cpp/common/llama-common-base.lib  3rdparty/llama.cpp/vendor/cpp-httplib/cpp-httplib.lib  -lws2_32.lib  3rdparty/llama.cpp/src/llama.lib  3rdparty/llama.cpp/ggml/src/ggml.lib  3rdparty/llama.cpp/ggml/src/ggml-cpu.lib  3rdparty/llama.cpp/ggml/src/ggml-base.lib  "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/lib/x64/libomp.lib"  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 -loldnames  && cd ."
+lld-link: error: undefined symbol: ggml_bitnet_mul_mat
+>>> referenced by ggml-cpu.lib(ggml-cpu.c.obj):(ggml_compute_forward_mul_mat)
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+
+src/ggml-bitnet-lut.cpp (unmodified) defines void ggml_bitnet_mul_mat only inside #if defined(GGML_BITNET_ARM_TL1) (lines 20-135);
+the #if defined(GGML_BITNET_X86_TL2) block (lines 136-192) does not define it, while ggml-cpu.c calls it for both.

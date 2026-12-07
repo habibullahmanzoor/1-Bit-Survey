@@ -7,25 +7,39 @@
 \pgfplotsset{compat=1.16}
 \begin{document}
 
-\definecolor{growthCorrob}{HTML}{2166AC}
-\definecolor{growthPreprint}{HTML}{C6DBEF}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.6\textwidth, height=5.2cm,
-  ybar stacked, bar width=28pt,
-  symbolic x coords={2023,2024,2025,2026},
-  xtick=data, xticklabel style={font=\small},
-  yticklabel style={font=\small},
-  ylabel={works included}, ylabel style={font=\small},
-  ymin=0, ymax=74, ymajorgrids, tick align=inside,
-  enlarge x limits=0.2, axis line style={draw=black!45}, grid style={draw=black!10},
-  legend style={font=\scriptsize, at={(0.02,0.97)}, anchor=north west, draw=black!30},
-  legend cell align=left,
-]
-\addplot[fill=growthCorrob, draw=black!45] coordinates {(2023,4) (2024,23) (2025,34) (2026,10)};
-\addlegendentry{corroborated}
-\addplot[fill=growthPreprint, draw=black!45] coordinates {(2023,0) (2024,13) (2025,28) (2026,23)};
-\addlegendentry{single preprint}
-\end{axis}
+\definecolor{gcor}{HTML}{2F5F8F}
+\definecolor{gpre}{HTML}{C9D6E3}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize]
+\fill[gcor] (1.10,0) rectangle (2.80,0.310);
+\node[font=\small\bfseries, anchor=south] at (1.95,0.360) {4};
+\node[font=\small\bfseries, anchor=north] at (1.95,-0.12) {2023};
+\node[text=gcor, anchor=north] at (1.95,-0.68) {100\%};
+\fill[gcor] (4.10,0) rectangle (5.80,1.785);
+\fill[gpre] (4.10,1.815) rectangle (5.80,2.824);
+\node[text=white] at (4.95,0.893) {23};
+\node[text=black] at (4.95,2.320) {13};
+\node[font=\small\bfseries, anchor=south] at (4.95,2.844) {36};
+\node[font=\small\bfseries, anchor=north] at (4.95,-0.12) {2024};
+\node[text=gcor, anchor=north] at (4.95,-0.68) {64\%};
+\fill[gcor] (7.10,0) rectangle (8.80,2.716);
+\fill[gpre] (7.10,2.746) rectangle (8.80,5.230);
+\node[text=white] at (7.95,1.358) {35};
+\node[text=black] at (7.95,3.988) {32};
+\node[font=\small\bfseries, anchor=south] at (7.95,5.250) {67};
+\node[font=\small\bfseries, anchor=north] at (7.95,-0.12) {2025};
+\node[text=gcor, anchor=north] at (7.95,-0.68) {52\%};
+\fill[gcor] (10.10,0) rectangle (11.80,0.854);
+\fill[gpre] (10.10,0.884) rectangle (11.80,2.979);
+\node[text=white] at (10.95,0.427) {11};
+\node[text=black] at (10.95,1.931) {27};
+\node[font=\small\bfseries, anchor=south] at (10.95,2.999) {38};
+\node[font=\small\bfseries, anchor=north] at (10.95,-0.12) {2026 \textnormal{\scriptsize (Jan--Jun)}};
+\node[text=gcor, anchor=north] at (10.95,-0.68) {29\%};
+\draw[black!70, line width=0.6pt] (0.8,0) -- (12.2,0);
+\node[anchor=north east, text=gcor] at (0.95,-0.68) {corroborated};
+\fill[gcor] (1.1,6.25) rectangle (1.42,6.0);
+\node[anchor=west] at (1.5,6.12) {corroborated};
+\fill[gpre] (1.1,5.75) rectangle (1.42,5.5);
+\node[anchor=west] at (1.5,5.62) {single preprint};
 \end{tikzpicture}
 \end{document}

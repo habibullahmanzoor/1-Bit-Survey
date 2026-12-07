@@ -9,39 +9,49 @@
 \begin{document}
 
 \definecolor{bnAccent}{HTML}{D95F0E}
+\definecolor{bn8Accent}{HTML}{FDAE6B}
 \definecolor{q4Blue}{HTML}{2166AC}
 \definecolor{q8Blue}{HTML}{6BAED6}
 \definecolor{f16Blue}{HTML}{C6DBEF}
 \begin{tikzpicture}
 \begin{groupplot}[
   group style={group size=2 by 2, horizontal sep=1.5cm, vertical sep=1.4cm},
-  width=0.42\textwidth, height=4.6cm,
-  ybar=0pt, enlarge x limits=0.28,
-  symbolic x coords={BN,Q4,Q8,F16}, xtick={BN,Q4,Q8,F16},
+  width=0.46\textwidth, height=4.8cm,
+  ybar=0pt, /pgf/bar shift=0pt, enlarge x limits=0.16,
+  symbolic x coords={BN,BN8,Q4,Q8,F16}, xtick={BN,BN8,Q4,Q8,F16},
   xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
   title style={font=\small}, ymin=0, ymajorgrids, tick align=inside,
   every axis plot/.append style={draw=black!45, bar width=11pt},
 ]
-\nextgroupplot[title={decode tok/s}, ymax=40]
-  \addplot[fill=bnAccent] coordinates {(BN,28.6)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,33.8)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,24.1)};
-  \addplot[fill=f16Blue]  coordinates {(F16,14.4)};
-\nextgroupplot[title={prefill tok/s}, ymax=130]
-  \addplot[fill=bnAccent] coordinates {(BN,108.9)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,107.6)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,72.4)};
-  \addplot[fill=f16Blue]  coordinates {(F16,70.9)};
-\nextgroupplot[title={disk (GiB)}, ymax=3.6]
-  \addplot[fill=bnAccent] coordinates {(BN,1.10)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,1.04)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,1.76)};
-  \addplot[fill=f16Blue]  coordinates {(F16,3.31)};
-\nextgroupplot[title={peak RAM (GB)}, ymax=3.6]
-  \addplot[fill=bnAccent] coordinates {(BN,1.22)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,1.60)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,1.64)};
-  \addplot[fill=f16Blue]  coordinates {(F16,3.02)};
+\nextgroupplot[title={decode tok/s, 8 threads}, ymax=75]
+  \addplot[fill=bnAccent] coordinates {(BN,50.4)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,65.8)};
+  \addplot[fill=q4Blue] coordinates {(Q4,54.1)};
+  \addplot[fill=q8Blue] coordinates {(Q8,43.1)};
+  \addplot[fill=f16Blue] coordinates {(F16,23.1)};
+  \draw[black, line width=0.7pt] (axis cs:BN,46.8) -- (axis cs:BN,53.1);
+  \draw[black, line width=0.7pt] (axis cs:BN8,65.1) -- (axis cs:BN8,68.0);
+  \draw[black, line width=0.7pt] (axis cs:Q4,51.7) -- (axis cs:Q4,57.3);
+  \draw[black, line width=0.7pt] (axis cs:Q8,38.0) -- (axis cs:Q8,44.2);
+  \draw[black, line width=0.7pt] (axis cs:F16,21.3) -- (axis cs:F16,23.9);
+\nextgroupplot[title={file size (GiB)}, ymax=3.7]
+  \addplot[fill=bnAccent] coordinates {(BN,1.11)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,0.82)};
+  \addplot[fill=q4Blue] coordinates {(Q4,1.04)};
+  \addplot[fill=q8Blue] coordinates {(Q8,1.76)};
+  \addplot[fill=f16Blue] coordinates {(F16,3.32)};
+\nextgroupplot[title={peak working set, mapped (GiB)}, ymax=3.7]
+  \addplot[fill=bnAccent] coordinates {(BN,1.19)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,0.90)};
+  \addplot[fill=q4Blue] coordinates {(Q4,1.57)};
+  \addplot[fill=q8Blue] coordinates {(Q8,1.60)};
+  \addplot[fill=f16Blue] coordinates {(F16,2.95)};
+\nextgroupplot[title={peak working set, not mapped (GiB)}, ymax=3.7]
+  \addplot[fill=bnAccent] coordinates {(BN,1.19)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,0.90)};
+  \addplot[fill=q4Blue] coordinates {(Q4,1.11)};
+  \addplot[fill=q8Blue] coordinates {(Q8,1.83)};
+  \addplot[fill=f16Blue] coordinates {(F16,3.38)};
 \end{groupplot}
 \end{tikzpicture}
 \end{document}

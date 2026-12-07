@@ -46,6 +46,7 @@ TITLE_FIX = {
 }
 VJ = {'JMLR': 'Journal of Machine Learning Research', 'Neural-Networks': 'Neural Networks',
       'TMLR': 'Transactions on Machine Learning Research',
+      'IEEE-OJSSCS': 'IEEE Open Journal of the Solid-State Circuits Society',
       'IEEE-TPAMI': 'IEEE Transactions on Pattern Analysis and Machine Intelligence',
       'IEEE-RAL': 'IEEE Robotics and Automation Letters',
       'IEEE-TSUSC': 'IEEE Transactions on Sustainable Computing',
@@ -76,6 +77,17 @@ VC = {'ACL-Findings': 'Findings of the Association for Computational Linguistics
 
 # Full author lists confirmed against the venue's own record, keyed by inventory id.
 AUTHOR_FIX = {
+ 'Zhu2025-Squeeze10': 'Qingcheng Zhu and Yangyang Ren and Linlin Yang and Yanjing Li and Sheng Xu and Haodong Zhu and Juan Zhang and Runqi Wang and Baochang Zhang',
+ 'Bhatnagar2025-LUQ': 'Shubhang Bhatnagar and Andy Xu and Kar-Han Tan and Narendra Ahuja',
+ 'Abdelmaksoud2025-ADiP': 'Ahmed J. Abdelmaksoud and Cristian Sestito and Shiwei Wang and Themis Prodromakis',
+ 'Abdelmaksoud2026-DLegion': 'Ahmed J. Abdelmaksoud and Cristian Sestito and Shiwei Wang and Themis Prodromakis',
+ 'Parvathy2026-SPARQLe': 'Aradhana Mohan Parvathy and Soumendu Kumar Ghosh and Shamik Kundu and Arnab Raha and Souvik Kundu and Deepak A. Mathaikutty and Anand Raghunathan',
+ 'Shi2026-OpenPangu': 'Tong Shi and Jiacheng Wang and Hui Xie and Ying Li and Aishan Liu and Jinyang Guo and Xianglong Liu',
+ 'Abreu2025-Loihi2': 'Steven Abreu and Sumit Bam Shrestha and Rui-Jie Zhu and Jason Eshraghian',
+ 'Shinde2026-DFSSM': 'Chirag Shinde',
+ 'Shiratsuchi2025-ReservoirMMF': 'Takumi Shiratsuchi and Yuichiro Tanaka and Hakaru Tamukoh',
+ 'Wang2026-MemeBQ': 'Yuanhui Wang and Kunlong Liu and Minnan Pei and Zhangming Li and Peisong Wang and Qinghao Hu',
+ 'MiniCPM2025-MiniCPM4': '{MiniCPM Team}',
  'Bengio2013-STE': 'Yoshua Bengio and Nicholas Léonard and Aaron Courville',
  'Courbariaux2015-BinaryConnect': 'Matthieu Courbariaux and Yoshua Bengio and Jean-Pierre David',
  'Rastegari2016-XNORNet': 'Mohammad Rastegari and Vicente Ordonez and Joseph Redmon and Ali Farhadi',
@@ -297,6 +309,9 @@ EXTRA_FIELDS = {
 # its arXiv preprint: a DOI where the venue registers one (Crossref-verified, exact title
 # match), otherwise the venue's own page (PMLR, NeurIPS proceedings, OpenReview).
 VENUE_LINK = {
+ 'Abdelmaksoud2025-ADiP': ('doi', '10.1109/OJSSCS.2026.3684844'),
+ 'Bhatnagar2025-LUQ': ('url', 'https://openreview.net/forum?id=3eK6U6ZiSp'),
+ 'Wang2026-MemeBQ': ('doi', '10.1609/aaai.v40i31.39881'),
  'Aman2025-BitMar': ('doi', '10.18653/v1/2025.babylm-main.11'),
  'Anon2025-BinaryWA-PTQ': ('doi', '10.18653/v1/2025.findings-acl.459'),
  'Anon2025-DoubleBinaryFactorization': ('url', 'https://openreview.net/forum?id=k5kUKoewdQ'),
@@ -440,6 +455,28 @@ WEB = {
 }
 WEB_YEAR = {'web-microsoftBitNet': 2026, 'web-falconEdge': 2025, 'web-bitnet2b4tCard': 2025,
             'web-bitnetIssue608': 2026}
+# Cited for context only (archived under papers/ or papers/_web/, not in data/inventory.csv
+# and not counted in the corpus). CAGE is here because it targets 3 and 4 bits only.
+def _misc(key, title, author, year, how, note):
+    return ('@misc{%s,\n  title  = {{%s}},\n  author = {%s},\n  year   = {%d},\n'
+            '  howpublished = {\\url{%s}},\n  note   = {%s}\n}' % (key, title, author, year, how, note))
+def _arxiv(key, title, author, year, aid):
+    return ('@misc{%s,\n  title  = {{%s}},\n  author = {%s},\n  year   = {%d},\n  eprint = {%s},\n'
+            '  archivePrefix = {arXiv},\n  note   = {arXiv:%s},\n  url    = {https://arxiv.org/abs/%s}\n}'
+            % (key, title, author, year, aid, aid, aid))
+CONTEXT = {
+ 'Tabesh2025-CAGE': (2026, '@inproceedings{Tabesh2025-CAGE,\n  title  = {{CAGE: Curvature-Aware Gradient Estimation for Accurate Quantization-Aware Training}},\n  author = {Soroush Tabesh and Mher Safaryan and Andrei Panferov and Alexandra Volkova and Dan Alistarh},\n  year   = {2026},\n  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},\n  url    = {https://openreview.net/forum?id=Fubm1TtWeo}\n}'),
+ 'Dettmers2023-QLoRA': (2023, _arxiv('Dettmers2023-QLoRA', 'QLoRA: Efficient Finetuning of Quantized LLMs', 'Tim Dettmers and Artidoro Pagnoni and Ari Holtzman and Luke Zettlemoyer', 2023, '2305.14314')),
+ 'Frantar2023-GPTQ': (2023, '@inproceedings{Frantar2023-GPTQ,\n  title  = {{GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers}},\n  author = {Elias Frantar and Saleh Ashkboos and Torsten Hoefler and Dan Alistarh},\n  year   = {2023},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  url    = {https://arxiv.org/abs/2210.17323}\n}'),
+ 'Lin2023-AWQ': (2023, _arxiv('Lin2023-AWQ', 'AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration', 'Ji Lin and Jiaming Tang and Haotian Tang and Shang Yang and Wei-Ming Chen and Wei-Chen Wang and Guangxuan Xiao and Xingyu Dang and Chuang Gan and Song Han', 2023, '2306.00978')),
+ 'web-lmEval': (2026, _misc('web-lmEval', 'lm-evaluation-harness, commit b954108', '{EleutherAI}', 2026, 'https://github.com/EleutherAI/lm-evaluation-harness', 'accessed 2026-11-30')),
+ 'web-llamacppKQuants': (2023, _misc('web-llamacppKQuants', 'k-quants, llama.cpp pull request \\#1684', '{ikawrakow}', 2023, 'https://github.com/ggml-org/llama.cpp/pull/1684', 'accessed 2026-11-30')),
+ 'web-qwen25ggufCard': (2024, _misc('web-qwen25ggufCard', 'Qwen/Qwen2.5-1.5B-Instruct-GGUF Model Card', '{Qwen Team}', 2024, 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF', 'accessed 2026-12-01')),
+ 'web-falcon3Card': (2025, _misc('web-falcon3Card', 'tiiuae/Falcon3-1B-Instruct-1.58bit Model Card', '{Technology Innovation Institute}', 2025, 'https://huggingface.co/tiiuae/Falcon3-1B-Instruct-1.58bit', 'accessed 2026-11-30')),
+ 'web-bitnetIssue588': (2026, _misc('web-bitnetIssue588', 'BitNet FFN uses SILU instead of ReLU\\textsuperscript{2}, GitHub issue \\#588', '{hmeiland}', 2026, 'https://github.com/microsoft/BitNet/issues/588', 'opened 2026-07-19, accessed 2026-11-30')),
+}
+WEB.update({k: v for k, (_, v) in CONTEXT.items()})
+WEB_YEAR.update({k: y for k, (y, _) in CONTEXT.items()})
 
 def entry_year(rid):
     if rid in WEB_YEAR:
@@ -516,6 +553,8 @@ CITE_MAP = {'_web/microsoft-BitNet': 'web-microsoftBitNet', '_web/falcon-edge': 
             'fig:weightyear': 'fig:weightyear', 'fig:systemsvenn': 'fig:systemsvenn',
             'tab:classification': 'tab:classification', 'tab:results': 'tab:results',
             'tab:acc-primary': 'tab:acc-primary', 'tab:acc-controlled': 'tab:acc-controlled',
+            'tab:spectra-models': 'tab:spectra-models', 'tab:acc-pertask': 'tab:acc-pertask',
+            'tab:card': 'tab:card', 'fig:framework': 'fig:framework', 'fig:evaldesign': 'fig:evaldesign', 'tab:spectra-tasks': 'tab:spectra-tasks', 'tab:memory': 'tab:memory', 'tab:gguf-acc': 'tab:gguf-acc', 'tab:gguf-paired': 'tab:gguf-paired', 'tab:bytes': 'tab:bytes',
             'tab:quant-cost': 'tab:quant-cost', 'tab:efficiency': 'tab:efficiency',
             'tab:repro-audit': 'tab:repro-audit', 'tab:gsm8k': 'tab:gsm8k'}
 KNOWN = set(inv) | set(WEB)
@@ -660,10 +699,11 @@ def convert_file(path, tag):
                 out.append('\\footnotesize')
                 close = '\\end{table}'
             else:
-                out.append('\\begin{center}\\footnotesize')
+                # the minipage keeps an unnumbered table on the same page as its caption
+                out.append('\\begin{center}\\begin{minipage}{\\linewidth}\\centering\\footnotesize')
                 if cap and star:
                     out.append('\\captionof*{table}{\\footnotesize %s}\\par\\medskip' % cap)
-                close = '\\end{center}'
+                close = '\\end{minipage}\\end{center}'
             if wide:
                 spec = ''.join('l' if w <= 10 else 'L' for w in maxw)
                 if 'L' not in spec:
@@ -734,7 +774,7 @@ def esc(s):
     # allow a break at each lowercase/digit -> uppercase boundary.
     return re.sub(r'(?<=[a-z0-9])(?=[A-Z])', r'\\allowbreak{}', s)
 
-def csv_longtable(path, caption, label, cols, colspec, headers, landscape=False, cite_col=None):
+def csv_longtable(path, caption, label, cols, colspec, headers, landscape=False, cite_col=None, flag=None):
     # `headers` are plain-word display labels (never the raw snake_case CSV column
     # names - those are code/data-schema identifiers, not paper prose, and LaTeX also
     # cannot break a bare "weight_repr" onto a second line, which overflows a narrow
@@ -753,7 +793,11 @@ def csv_longtable(path, caption, label, cols, colspec, headers, landscape=False,
             return ''
         if i == cite_i and row[i].strip():
             return r'\citet{%s}' % row[i].strip()
-        return esc(row[i])
+        out = esc(row[i])
+        # `flag` = (shown column, basis column): dagger when the basis says 'effective'
+        if flag and i == hdr.index(flag[0]) and row[hdr.index(flag[1])].startswith('effective'):
+            out += r'\rlap{$^{\dagger}$}'
+        return out
     # Keep columns justified (ragged-right p{} cells cannot compress a slightly-long line
     # and then protrude by a point or two). \hbadness=10000 silences the underfull-hbox
     # report that a one-word cell in a wide fixed column otherwise raises hundreds of
@@ -780,7 +824,7 @@ T1 = csv_longtable(
  'data/inventory.csv',
  'Classification of the surveyed corpus on the taxonomy axes. '
  'Weight type, training paradigm, and quantized components each partition the '
- 'corpus; their counts sum to 140. \\emph{Evidence basis} gives venue (\\emph{preprint} if '
+ 'corpus; their counts sum to 150. \\emph{Evidence basis} gives venue (\\emph{preprint} if '
  'not peer reviewed) and independent-check status (\\emph{ext.\\ repro} for an external '
  'one); it is not a graded score. In the cells: \\emph{n/a} = axis does not apply; '
  '\\emph{NA} = not applicable (activation-bit/systems-layer); \\emph{NR} = not reported; '
@@ -794,14 +838,17 @@ T5 = csv_longtable(
  'data/results.csv',
  'Reported headline results (author-reported; a subset is independently re-measured '
  'elsewhere in this paper). '
- 'Effective bits is the nominal code width unless marked \\emph{effective} (overhead-adjusted) '
- 'or \\emph{var} (a range), following the accounting in Section~8.6. \\emph{Evidence basis} '
+ '\\emph{Nominal} is the code width the method targets, with \\emph{var} for a range; '
+ '\\emph{stored} is bits per quantized weight including scales, masks or index overhead, '
+ 'and is blank where no source accounting gives it (Section~8.6). Only like columns are '
+ 'comparable. '
+ '\\emph{Evidence basis} '
  'is venue plus independent-check status; it is not a graded score. '
  'Blank cells mean not reported.',
  'tab:results',
- ['id', 'model', 'scale', 'config', 'effective_bits', 'ppl_wikitext2', 'zeroshot_avg', 'mem', 'latency_or_speed', 'basis'],
- r'p{2.3cm} p{1.9cm} p{1.1cm} p{2.6cm} p{1.0cm} p{2.0cm} p{3.0cm} p{1.3cm} p{2.5cm} p{2.2cm}',
- ['Reference', 'Model', 'Scale', 'Configuration', 'Eff. bits', 'WikiText-2 ppl.', 'Zero-shot avg.', 'Memory', 'Latency / speed', 'Evidence basis'],
+ ['id', 'model', 'scale', 'config', 'nominal_bits', 'stored_bits', 'ppl_wikitext2', 'zeroshot_avg', 'mem', 'latency_or_speed', 'basis'],
+ r'p{2.3cm} p{1.8cm} p{1.1cm} p{2.5cm} p{1.2cm} p{1.0cm} p{1.8cm} p{2.5cm} p{1.2cm} p{2.15cm} p{1.95cm}',
+ ['Reference', 'Model', 'Scale', 'Configuration', 'Nominal bits', 'Stored bits', 'WikiText-2 ppl.', 'Zero-shot avg.', 'Memory', 'Latency / speed', 'Evidence basis'],
  landscape=True, cite_col='id')
 # also emitted as standalone files for optional \input use; the main .tex inlines them (see AFTER) so it stays self-contained
 open('tables/table1.tex', 'w', encoding='utf-8').write(T1)
@@ -842,7 +889,7 @@ FIG1 = (r"""
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig1-taxonomy.pdf}
-\caption{Five-axis taxonomy of the surveyed corpus (135 in-window works plus five pre-2023 foundational works, listed in Table 1). Axes 1, 2, 3, and 5 partition all 140 works; axis 4 (optimization mechanism) is a non-exclusive tally and does not sum to 140. The modality cut at the bottom is a secondary partition.}
+\caption{Five-axis taxonomy of the surveyed corpus (150 works, listed in Table 1). Axes 1, 2, 3 and 5 partition the corpus; axis 4 is a non-exclusive tally. Light grey marks works to which an axis does not apply.}
 \label{fig:taxonomy}
 \end{figure}
 """)
@@ -857,8 +904,8 @@ FIGORG = (r"""
 FIG3 = (r"""
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{fig3-timeline.pdf}
-\caption{Timeline of native 1-bit and 1.58-bit LLM research, January 2023 to June 2026, organized by theme and by year. Entries are curated highlights, not the full corpus; the full classification is Table 1.}
+\includegraphics[width=0.82\textwidth]{fig3-timeline.pdf}
+\caption{Milestones in native 1-bit and 1.58-bit LLM research, January 2023 to June 2026, in order of first arXiv posting. Colors distinguish training and scaling work, post-training quantization, and kernels or hardware. The selection is curated, not the full corpus; the full classification is Table 1.}
 \label{fig:timeline}
 \end{figure}
 """)
@@ -866,7 +913,7 @@ FIG4 = (r"""
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig-datapath.pdf}
-\caption{Three \texttt{BitLinear} datapath variants on a common template. Blue is the activation quantizer, orange the weight quantizer, and purple the ternary matrix multiplication, identical across all three. (a) BitLinear (BitNet b1.58): INT8 activations. (b) H-BitLinear (BitNet v2): an online Hadamard rotation (green) enables INT4 activations. (c) BitNet a4.8: well-behaved inputs go directly to INT4; outlier-heavy inputs are top-K sparsified (red) then quantized to INT8. All three retain a full-precision latent weight trained with a straight-through estimator.}
+\caption{Three \texttt{BitLinear} variants with ternary weights: (a) INT8 activations; (b) INT4 activations after a Hadamard transform; (c) INT4 for most inputs and INT8 for the two sparse intermediate states.}
 \label{fig:datapath}
 \end{figure}
 """)
@@ -876,233 +923,215 @@ FIG4 = (r"""
 # BitNet in the accent colour; the Qwen baselines in a graded blue.
 _body_efficiency_bars = r"""
 \definecolor{bnAccent}{HTML}{D95F0E}
+\definecolor{bn8Accent}{HTML}{FDAE6B}
 \definecolor{q4Blue}{HTML}{2166AC}
 \definecolor{q8Blue}{HTML}{6BAED6}
 \definecolor{f16Blue}{HTML}{C6DBEF}
 \begin{tikzpicture}
 \begin{groupplot}[
   group style={group size=2 by 2, horizontal sep=1.5cm, vertical sep=1.4cm},
-  width=0.42\textwidth, height=4.6cm,
-  ybar=0pt, enlarge x limits=0.28,
-  symbolic x coords={BN,Q4,Q8,F16}, xtick={BN,Q4,Q8,F16},
+  width=0.46\textwidth, height=4.8cm,
+  ybar=0pt, /pgf/bar shift=0pt, enlarge x limits=0.16,
+  symbolic x coords={BN,BN8,Q4,Q8,F16}, xtick={BN,BN8,Q4,Q8,F16},
   xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
   title style={font=\small}, ymin=0, ymajorgrids, tick align=inside,
   every axis plot/.append style={draw=black!45, bar width=11pt},
 ]
-\nextgroupplot[title={decode tok/s}, ymax=40]
-  \addplot[fill=bnAccent] coordinates {(BN,28.6)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,33.8)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,24.1)};
-  \addplot[fill=f16Blue]  coordinates {(F16,14.4)};
-\nextgroupplot[title={prefill tok/s}, ymax=130]
-  \addplot[fill=bnAccent] coordinates {(BN,108.9)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,107.6)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,72.4)};
-  \addplot[fill=f16Blue]  coordinates {(F16,70.9)};
-\nextgroupplot[title={disk (GiB)}, ymax=3.6]
-  \addplot[fill=bnAccent] coordinates {(BN,1.10)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,1.04)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,1.76)};
-  \addplot[fill=f16Blue]  coordinates {(F16,3.31)};
-\nextgroupplot[title={peak RAM (GB)}, ymax=3.6]
-  \addplot[fill=bnAccent] coordinates {(BN,1.22)};
-  \addplot[fill=q4Blue]   coordinates {(Q4,1.60)};
-  \addplot[fill=q8Blue]   coordinates {(Q8,1.64)};
-  \addplot[fill=f16Blue]  coordinates {(F16,3.02)};
+\nextgroupplot[title={decode tok/s, 8 threads}, ymax=75]
+  \addplot[fill=bnAccent] coordinates {(BN,50.4)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,65.8)};
+  \addplot[fill=q4Blue] coordinates {(Q4,54.1)};
+  \addplot[fill=q8Blue] coordinates {(Q8,43.1)};
+  \addplot[fill=f16Blue] coordinates {(F16,23.1)};
+  \draw[black, line width=0.7pt] (axis cs:BN,46.8) -- (axis cs:BN,53.1);
+  \draw[black, line width=0.7pt] (axis cs:BN8,65.1) -- (axis cs:BN8,68.0);
+  \draw[black, line width=0.7pt] (axis cs:Q4,51.7) -- (axis cs:Q4,57.3);
+  \draw[black, line width=0.7pt] (axis cs:Q8,38.0) -- (axis cs:Q8,44.2);
+  \draw[black, line width=0.7pt] (axis cs:F16,21.3) -- (axis cs:F16,23.9);
+\nextgroupplot[title={file size (GiB)}, ymax=3.7]
+  \addplot[fill=bnAccent] coordinates {(BN,1.11)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,0.82)};
+  \addplot[fill=q4Blue] coordinates {(Q4,1.04)};
+  \addplot[fill=q8Blue] coordinates {(Q8,1.76)};
+  \addplot[fill=f16Blue] coordinates {(F16,3.32)};
+\nextgroupplot[title={peak working set, mapped (GiB)}, ymax=3.7]
+  \addplot[fill=bnAccent] coordinates {(BN,1.19)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,0.90)};
+  \addplot[fill=q4Blue] coordinates {(Q4,1.57)};
+  \addplot[fill=q8Blue] coordinates {(Q8,1.60)};
+  \addplot[fill=f16Blue] coordinates {(F16,2.95)};
+\nextgroupplot[title={peak working set, not mapped (GiB)}, ymax=3.7]
+  \addplot[fill=bnAccent] coordinates {(BN,1.19)};
+  \addplot[fill=bn8Accent] coordinates {(BN8,0.90)};
+  \addplot[fill=q4Blue] coordinates {(Q4,1.11)};
+  \addplot[fill=q8Blue] coordinates {(Q8,1.83)};
+  \addplot[fill=f16Blue] coordinates {(F16,3.38)};
 \end{groupplot}
 \end{tikzpicture}"""
 write_standalone_fig('efficiency-bars', _body_efficiency_bars, groupplots=True)
-
-_body_efficiency_scatter = r"""
-\definecolor{bnAccent}{HTML}{D95F0E}
-\definecolor{q4Blue}{HTML}{2166AC}
-\definecolor{q8Blue}{HTML}{6BAED6}
-\definecolor{f16Blue}{HTML}{C6DBEF}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.62\textwidth, height=5.0cm,
-  xlabel={decode tok/s (higher is better)}, ylabel={peak RAM, GB (lower is better)},
-  xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize},
-  xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
-  y dir=reverse, xmin=12, xmax=38, ymin=0.9, ymax=3.4,
-  xmajorgrids, ymajorgrids, grid style={draw=black!12},
-  axis line style={draw=black!45}, tick align=inside,
-]
-\addplot[only marks, mark=*, mark size=2.6pt, color=bnAccent, mark options={draw=black!40}] coordinates {(28.6,1.22)};
-\addplot[only marks, mark=*, mark size=2.6pt, color=q4Blue,   mark options={draw=black!40}] coordinates {(33.8,1.60)};
-\addplot[only marks, mark=*, mark size=2.6pt, color=q8Blue,   mark options={draw=black!40}] coordinates {(24.1,1.64)};
-\addplot[only marks, mark=*, mark size=2.6pt, color=f16Blue,  mark options={draw=black!40}] coordinates {(14.4,3.02)};
-\node[anchor=south, font=\scriptsize] at (axis cs:28.6,1.22) {BN};
-\node[anchor=north, font=\scriptsize] at (axis cs:33.8,1.60) {Q4};
-\node[anchor=south, font=\scriptsize] at (axis cs:24.1,1.64) {Q8};
-\node[anchor=north, font=\scriptsize] at (axis cs:14.4,3.02) {F16};
-\end{axis}
-\end{tikzpicture}"""
-write_standalone_fig('efficiency-scatter', _body_efficiency_scatter)
 
 FIG5 = (r"""
 \begin{figure}[htbp]
 \centering
 \includegraphics{fig-efficiency-bars.pdf}
-
-\vspace{3mm}
-\includegraphics{fig-efficiency-scatter.pdf}
-\caption{Independent efficiency re-evaluation on one x86 laptop: decode throughput (mean of five repeats at a common four-thread point), on-disk size (exact), and peak resident memory (a single sample at eight threads, essentially thread-independent). BN (orange) is the BitNet b1.58 2B4T \texttt{I2\_S} checkpoint; Q4, Q8, and F16 (blues) are Qwen2.5-1.5B-Instruct at \texttt{Q4\_K\_M}, \texttt{Q8\_0}, and FP16. The bottom panel plots decode throughput against peak memory: BitNet and Q4 share the Pareto frontier, while Q8 and F16 are dominated on both axes.}
+\caption{Efficiency re-evaluation on one x86 laptop: decode throughput at eight threads under controlled placement (median of five rounds; bars show the range), file size, and peak working set with and without memory-mapped loading. BN is the released BitNet b1.58 2B4T \texttt{I2\_S} file and BN8 our variant with an 8-bit embedding; Q4, Q8, and F16 are Qwen2.5-1.5B-Instruct at \texttt{Q4\_K\_M}, \texttt{Q8\_0}, and FP16.}
 \label{fig:efficiency}
 \end{figure}
 """)
 
 # Fig: native pgfplots. In-window corpus by year, stacked by evidence basis (Section 3.3),
 # computed directly from data/inventory.csv so it never drifts from Table 1 / the
-# corpus-assembly funnel (Section 3.2) or the corroborated-works count of Section 3.3.
-_year_basis = {}
+_gy = {}
 for _r in inv.values():
     _y = _r['year'].strip()
     if _y.isdigit() and int(_y) >= 2023:
-        _yb = _year_basis.setdefault(_y, {'yes': 0, 'no': 0})
-        _yb['yes' if _r['corroborated'].strip() == 'yes' else 'no'] += 1
-_years_sorted = sorted(_year_basis)
-_year_yes = ' '.join(f'({y},{_year_basis[y]["yes"]})' for y in _years_sorted)
-_year_no = ' '.join(f'({y},{_year_basis[y]["no"]})' for y in _years_sorted)
-_year_total_max = max(_year_basis[y]['yes'] + _year_basis[y]['no'] for y in _years_sorted)
+        _c = _gy.setdefault(_y, [0, 0])
+        _c[0 if _r['corroborated'].strip() == 'yes' else 1] += 1
+_gmax = max(a + b for a, b in _gy.values())
+_gu = 5.2 / _gmax                      # cm per work
+_gl = []
+for _i, _y in enumerate(sorted(_gy)):
+    _yes, _no = _gy[_y]
+    _x = 1.1 + _i * 3.0
+    _h1, _h2 = _yes * _gu, (_yes + _no) * _gu
+    _gl.append(r'\fill[gcor] (%.2f,0) rectangle (%.2f,%.3f);' % (_x, _x + 1.7, _h1))
+    if _no:
+        _gl.append(r'\fill[gpre] (%.2f,%.3f) rectangle (%.2f,%.3f);' % (_x, _h1 + 0.03, _x + 1.7, _h2 + 0.03))
+    for _n, _mid, _col in [(_yes, _h1 / 2, 'white'), (_no, (_h1 + _h2) / 2 + 0.03, 'black')]:
+        if _n * _gu > 0.32:
+            _gl.append(r'\node[text=%s] at (%.2f,%.3f) {%d};' % (_col, _x + 0.85, _mid, _n))
+    _gl.append(r'\node[font=\small\bfseries, anchor=south] at (%.2f,%.3f) {%d};' % (_x + 0.85, _h2 + 0.05, _yes + _no))
+    _name = _y + (r' \textnormal{\scriptsize (Jan--Jun)}' if _y == '2026' else '')
+    _gl.append(r'\node[font=\small\bfseries, anchor=north] at (%.2f,-0.12) {%s};' % (_x + 0.85, _name))
+    _gl.append(r'\node[text=gcor, anchor=north] at (%.2f,-0.68) {%d\%%};' % (_x + 0.85, round(100 * _yes / (_yes + _no))))
 _body_growth = r"""
-\definecolor{growthCorrob}{HTML}{2166AC}
-\definecolor{growthPreprint}{HTML}{C6DBEF}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.6\textwidth, height=5.2cm,
-  ybar stacked, bar width=28pt,
-  symbolic x coords={""" + ','.join(_years_sorted) + r"""},
-  xtick=data, xticklabel style={font=\small},
-  yticklabel style={font=\small},
-  ylabel={works included}, ylabel style={font=\small},
-  ymin=0, ymax=""" + str(_year_total_max + 12) + r""", ymajorgrids, tick align=inside,
-  enlarge x limits=0.2, axis line style={draw=black!45}, grid style={draw=black!10},
-  legend style={font=\scriptsize, at={(0.02,0.97)}, anchor=north west, draw=black!30},
-  legend cell align=left,
-]
-\addplot[fill=growthCorrob, draw=black!45] coordinates {""" + _year_yes + r"""};
-\addlegendentry{corroborated}
-\addplot[fill=growthPreprint, draw=black!45] coordinates {""" + _year_no + r"""};
-\addlegendentry{single preprint}
-\end{axis}
+\definecolor{gcor}{HTML}{2F5F8F}
+\definecolor{gpre}{HTML}{C9D6E3}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize]
+""" + '\n'.join(_gl) + r"""
+\draw[black!70, line width=0.6pt] (0.8,0) -- (12.2,0);
+\node[anchor=north east, text=gcor] at (0.95,-0.68) {corroborated};
+\fill[gcor] (1.1,6.25) rectangle (1.42,6.0);
+\node[anchor=west] at (1.5,6.12) {corroborated};
+\fill[gpre] (1.1,5.75) rectangle (1.42,5.5);
+\node[anchor=west] at (1.5,5.62) {single preprint};
 \end{tikzpicture}"""
 write_standalone_fig('growth', _body_growth)
 FIGGROWTH = (r"""
 \begin{figure}[htbp]
 \centering
 \includegraphics{fig-growth.pdf}
-\caption{In-window corpus by year of first publication, stacked by evidence basis: corroborated means peer reviewed or with an independent check; the rest are single unreproduced preprints. 135 primary studies, January 2023 to June 2026 (2026 is a partial year, through the June cutoff). The falling corroborated share in recent years partly reflects review lag, not only falling scrutiny.}
+\caption{Works per year of first publication. Corroborated means peer reviewed or independently checked; recent years are partly waiting for review.}
 \label{fig:growth}
 \end{figure}
 """)
 
-# Fig: native TikZ heat-grid. Weight representation x training paradigm, the cross-tabulation
-# behind Section 4.7's reading of the taxonomy ("native training has concentrated on ternary
-# weights while binary has remained largely a post-training target"). Computed directly from
-# data/inventory.csv; restricted to the four paradigms that partition the axis (Section 4.2)
-# and the three weight types that carry a training paradigm at all (Section 4.1).
-_heat_paradigms = ['native-scratch', 'continual-QAT', 'QAT-finetune', 'PTQ']
-_heat_weights = ['binary', 'ternary', 'mixed-partial']
-_heat_counts = {w: {p: 0 for p in _heat_paradigms} for w in _heat_weights}
+_FIGHEAD = r"""
+\definecolor{fblue}{HTML}{2F5F8F}
+\definecolor{forange}{HTML}{B5651D}
+\definecolor{fpale}{HTML}{C9D6E3}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize]
+"""
+
+
+def _tikz(name, lines):
+    write_standalone_fig(name, _FIGHEAD + '\n'.join(lines) + '\n' + r'\end{tikzpicture}')
+
+
+def _float(var_pdf, label, caption):
+    return ('\n\\begin{figure}[htbp]\n\\centering\n\\includegraphics{%s.pdf}\n\\caption{%s}\n\\label{%s}\n'
+            '\\end{figure}\n' % (var_pdf, caption, label))
+
+
+# Fig: weight representation x training paradigm, with row and column totals.
+_hp = [('native-scratch', 'Native'), ('continual-QAT', 'Continual'), ('QAT-finetune', 'Fine-tuning'),
+       ('PTQ', 'Post-training')]
+_hw = [('ternary', 'Ternary'), ('binary', 'Binary'), ('mixed-partial', 'Mixed')]
+_hc = {(w, p): 0 for w, _ in _hw for p, _ in _hp}
 for _r in inv.values():
-    _w, _p = _r['weight_repr'].strip(), _r['paradigm'].strip()
-    if _w in _heat_counts and _p in _heat_paradigms:
-        _heat_counts[_w][_p] += 1
-_heat_max = max(v for row in _heat_counts.values() for v in row.values())
-_heat_col_disp = {'native-scratch': 'native', 'continual-QAT': 'cont.QAT', 'QAT-finetune': 'QAT-FT', 'PTQ': 'PTQ'}
-_CW, _CH = 2.5, 0.95
-_heat_cells = []
-for _ri, _w in enumerate(_heat_weights):
-    _y0 = -_ri * _CH
-    _heat_cells.append(f"\\node[font=\\small, anchor=east] at (-0.15,{_y0 - _CH/2:.2f}) {{{_w}}};")
-    for _ci, _p in enumerate(_heat_paradigms):
-        _v = _heat_counts[_w][_p]
-        _pct = max(12, round(100 * _v / _heat_max))
-        _tc = 'white' if _pct > 55 else 'black'
-        _x0 = _ci * _CW
-        _heat_cells.append(
-            f"\\fill[heatBlue!{_pct}!white] ({_x0:.2f},{_y0:.2f}) rectangle ++({_CW:.2f},{-_CH:.2f});"
-            f" \\node[{_tc}, font=\\small] at ({_x0 + _CW/2:.2f},{_y0 - _CH/2:.2f}) {{{_v}}};"
-        )
-for _ci, _p in enumerate(_heat_paradigms):
-    _heat_cells.append(f"\\node[font=\\scriptsize] at ({_ci*_CW + _CW/2:.2f},{0.55:.2f}) {{{_heat_col_disp[_p]}}};")
-_body_heatmap = r"""
-\definecolor{heatBlue}{HTML}{2166AC}
-\begin{tikzpicture}[x=1cm, y=1cm]
-""" + '\n'.join(_heat_cells) + r"""
-\end{tikzpicture}"""
-write_standalone_fig('heatmap', _body_heatmap)
-FIGHEATMAP = (r"""
-\begin{figure}[htbp]
-\centering
-\includegraphics{fig-heatmap.pdf}
-\caption{Weight representation against training paradigm, restricted to the three weight types and four paradigms that carry a training procedure (systems, analysis, and survey works are excluded). Native training concentrates on ternary (18 of 27 native works); post-training quantization concentrates on binary (16 of 27 PTQ works).}
-\label{fig:heatmap}
-\end{figure}
-""")
+    _k = (_r['weight_repr'].strip(), _r['paradigm'].strip())
+    if _k in _hc:
+        _hc[_k] += 1
+_hm = max(_hc.values())
+_L = []
+for _j, (_p, _pn) in enumerate(_hp):
+    _L.append(r'\node[font=\footnotesize\bfseries] at (%.2f,0.35) {%s};' % (1.25 + 2.4 * _j, _pn))
+    _L.append(r'\node[text=black!60] at (%.2f,-3.55) {%d};' % (1.25 + 2.4 * _j, sum(_hc[w, _p] for w, _ in _hw)))
+for _i, (_w, _wn) in enumerate(_hw):
+    _y = -0.55 - 1.0 * _i
+    _L.append(r'\node[anchor=east, font=\footnotesize\bfseries] at (-0.1,%.2f) {%s};' % (_y, _wn))
+    for _j, (_p, _pn) in enumerate(_hp):
+        _v = _hc[_w, _p]
+        _pct = 6 + round(94 * _v / _hm)
+        _x = 0.1 + 2.4 * _j
+        _L.append(r'\fill[fblue!%d] (%.2f,%.2f) rectangle (%.2f,%.2f);' % (_pct, _x, _y - 0.46, _x + 2.3, _y + 0.46))
+        _L.append(r'\node[font=\small, text=%s] at (%.2f,%.2f) {%d};' % ('white' if _pct > 50 else 'black', _x + 1.15, _y, _v))
+    _L.append(r'\node[text=black!60] at (10.15,%.2f) {%d};' % (_y, sum(_hc[_w, p] for p, _ in _hp)))
+_L.append(r'\node[text=black!60] at (10.15,0.35) {total};')
+_L.append(r'\node[anchor=east, text=black!60] at (-0.1,-3.55) {total};')
+_tikz('heatmap', _L)
+FIGHEATMAP = _float('fig-heatmap', 'fig:heatmap',
+    'Weight type against training paradigm, for the works that have both. Native training is mostly ternary; '
+    'post-training quantization is mostly binary or mixed.')
 
-# Fig: native pgfplots. Reported vs. effective bits per weight (Section 8.6): where a strict
-# accounting is available in the text, the headline figure understates real storage.
-_body_effbits = r"""
-\definecolor{bitsAccent}{HTML}{D95F0E}
-\definecolor{bitsGray}{HTML}{94A3B8}
-\definecolor{bitsDark}{HTML}{334155}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.85\textwidth, height=8.4cm,
-  xlabel={bits per weight}, xlabel style={font=\small},
-  xmin=0.5, xmax=4.5, xmajorgrids, grid style={draw=black!10},
-  symbolic y coords={STBLLM,BiLLM,RaBiT,PB-LLM,PTQ1.61,{Native ternary},ARB-LLM},
-  ytick={STBLLM,BiLLM,RaBiT,PB-LLM,PTQ1.61,{Native ternary},ARB-LLM},
-  hide obscured y ticks=false, yticklabel style={font=\small}, y dir=reverse,
-  tick align=outside, axis line style={draw=black!45},
-  legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east, draw=black!30},
-  legend cell align=left,
-]
-\addplot[only marks, mark=*, mark size=2.2pt, color=bitsGray] coordinates {(1.08,BiLLM) (2.0,RaBiT)};
-\addlegendentry{reported (headline)}
-\addplot[only marks, mark=*, mark size=2.6pt, color=bitsDark] coordinates {(2.88,BiLLM) (2.02,RaBiT) (1.1,ARB-LLM) (1.61,PTQ1.61) (1.70,PB-LLM) (4.13,STBLLM)};
-\addlegendentry{effective (strict accounting)}
-\addplot[only marks, mark=*, mark size=2.8pt, color=bitsAccent] coordinates {(1.58,{Native ternary})};
-\addlegendentry{native ternary (genuine)}
-\draw[bitsGray] (axis cs:1.08,BiLLM) -- (axis cs:2.88,BiLLM);
-\draw[bitsGray] (axis cs:2.0,RaBiT) -- (axis cs:2.02,RaBiT);
-\end{axis}
-\end{tikzpicture}"""
-write_standalone_fig('effbits', _body_effbits)
-FIGBITS = (r"""
-\begin{figure}[htbp]
-\centering
-\includegraphics{fig-effbits.pdf}
-\caption{Reported versus effective bits per weight. Where a strict accounting exists, the headline figure (grey) understates real storage against the effective one (dark): BiLLM's 1.08 becomes 2.88, RaBiT's nominal two bits becomes 2.02. ARB-LLM, PTQ1.61, PB-LLM, and STBLLM report only one figure. Native ternary (orange) has no such accounting gap between a deflated headline and its real storage cost: 1.58 is both nominal and effective. That is a separate question from the packed format a given kernel actually uses on disk, which for I2\_S is two bits per weight for hardware convenience, not an overhead the accounting here is missing.}
-\label{fig:effbits}
-\end{figure}
-""")
 
-# Fig: native pgfplots. The three controlled accuracy pairs of Table tab:acc-controlled
-# (Section 10.3), as a dumbbell chart, in decreasing order of how tightly matched each pair is.
+# Fig: nominal against stored bits per quantized weight (the figures of Table tab:results).
+_rows = [('STBLLM', None, 4.13), ('BiLLM', 1.08, 2.88), ('ARB-LLM', 1.08, 2.51), ('ICQuant', 2.0, 2.3),
+         ('RaBiT', 2.0, 2.02), (r'Ternary, I2\_S', 1.58, 2.0), ('PTQ1.61', 1.60, 1.61), (r'Ternary, TQ1', 1.58, 1.6)]
+_X = lambda b: (b - 0.8) * 3.1
+_L = []
+for _t in [1, 2, 3, 4]:
+    _L.append(r'\draw[black!12] (%.2f,0.4) -- (%.2f,%.2f);' % (_X(_t), _X(_t), -0.6 * len(_rows) + 0.3))
+    _L.append(r'\node[text=black!60] at (%.2f,%.2f) {%d};' % (_X(_t), -0.6 * len(_rows), _t))
+_L.append(r'\node at (%.2f,%.2f) {bits per quantized weight};' % (_X(2.5), -0.6 * len(_rows) - 0.45))
+for _i, (_n, _nom, _sto) in enumerate(_rows):
+    _y = -0.6 * _i
+    _L.append(r'\node[anchor=east] at (-0.2,%.2f) {%s};' % (_y, _n))
+    if _nom is None:
+        _L.append(r'\draw[forange!70, line width=2pt, densely dotted] (%.2f,%.2f) -- (%.2f,%.2f);' % (_X(0.85), _y, _X(_sto), _y))
+        _label = r'${<}1 \rightarrow$ %.2f' % _sto
+    else:
+        _L.append(r'\draw[forange!70, line width=2pt] (%.2f,%.2f) -- (%.2f,%.2f);' % (_X(_nom), _y, _X(_sto), _y))
+        _L.append(r'\draw[forange, line width=1pt, fill=white] (%.2f,%.2f) circle (0.11);' % (_X(_nom), _y))
+        _label = r'%.2f $\rightarrow$ %.2f' % (_nom, _sto)
+    _L.append(r'\fill[forange] (%.2f,%.2f) circle (0.12);' % (_X(_sto), _y))
+    _L.append(r'\node[anchor=west, text=black!70] at (%.2f,%.2f) {%s};' % (11.0, _y, _label))
+_L.append(r'\draw[forange, line width=1pt, fill=white] (0.2,0.85) circle (0.11);')
+_L.append(r'\node[anchor=west] at (0.4,0.85) {nominal};')
+_L.append(r'\fill[forange] (2.4,0.85) circle (0.12);')
+_L.append(r'\node[anchor=west] at (2.6,0.85) {stored, with overhead};')
+_tikz('effbits', _L)
+FIGBITS = _float('fig-effbits', 'fig:effbits',
+    r'Nominal against stored bits per quantized weight. STBLLM, BiLLM and ARB-LLM follow the NanoQuant '
+    r'accounting \cite{Chong2026-NanoQuant}; the other method figures are their authors\textquotesingle{}.')
+
+
+# Fig: native pgfplots. Paired differences from FP16 in the seven-task mean for the matched
+# Spectra models (Table tab:acc-controlled), by model size, with 95% bootstrap intervals.
 _body_controlledpairs = r"""
 \definecolor{ctrlOrange}{HTML}{D95F0E}
 \definecolor{ctrlBlue}{HTML}{2166AC}
 \begin{tikzpicture}
 \begin{axis}[
-  width=0.85\textwidth, height=4.6cm,
-  xlabel={seven-task zero-shot mean accuracy}, xlabel style={font=\small},
-  xmin=42, xmax=63, xmajorgrids, grid style={draw=black!10},
-  symbolic y coords={{Falcon3-1B (1.58-bit vs bf16)},{Qwen2.5-1.5B (nf4 vs bf16)},{Spectra 2.4B (ternary vs FP16)}},
-  ytick=data, yticklabel style={font=\small}, y dir=reverse,
-  axis line style={draw=black!45}, tick align=outside,
-  legend style={font=\scriptsize, at={(0.98,0.97)}, anchor=north east, draw=black!30},
+  width=0.85\textwidth, height=6cm,
+  xlabel={model size (billion parameters)}, xlabel style={font=\small},
+  ylabel={difference from FP16 (points)}, ylabel style={font=\small},
+  xmin=0.5, xmax=4.5, xtick={1,2,3,4}, xticklabels={1.1,1.5,2.4,3.9},
+  ymin=-5, ymax=1.5, ymajorgrids, grid style={draw=black!10},
+  tick label style={font=\small}, axis line style={draw=black!45}, tick align=outside,
+  legend style={font=\scriptsize, at={(0.98,0.04)}, anchor=south east, draw=black!30},
   legend cell align=left,
 ]
-\addplot[only marks, mark=*, mark size=3pt, color=ctrlOrange] coordinates {(45.69,{Falcon3-1B (1.58-bit vs bf16)}) (57.33,{Qwen2.5-1.5B (nf4 vs bf16)}) (51.49,{Spectra 2.4B (ternary vs FP16)})};
-\addlegendentry{ternary / 4-bit}
-\addplot[only marks, mark=*, mark size=3pt, color=ctrlBlue] coordinates {(57.22,{Falcon3-1B (1.58-bit vs bf16)}) (60.00,{Qwen2.5-1.5B (nf4 vs bf16)}) (52.05,{Spectra 2.4B (ternary vs FP16)})};
-\addlegendentry{full precision}
-\draw[black!40] (axis cs:45.69,{Falcon3-1B (1.58-bit vs bf16)}) -- (axis cs:57.22,{Falcon3-1B (1.58-bit vs bf16)});
-\draw[black!40] (axis cs:57.33,{Qwen2.5-1.5B (nf4 vs bf16)}) -- (axis cs:60.00,{Qwen2.5-1.5B (nf4 vs bf16)});
-\draw[black!40] (axis cs:51.49,{Spectra 2.4B (ternary vs FP16)}) -- (axis cs:52.05,{Spectra 2.4B (ternary vs FP16)});
+\fill[black!8] (axis cs:0.5,-1) rectangle (axis cs:4.5,1);
+\draw[black!50] (axis cs:0.5,0) -- (axis cs:4.5,0);
+\addplot[only marks, mark=*, mark size=2.5pt, color=ctrlOrange,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {(0.93,-3.15) +- (0,0.81) (1.93,-3.70) +- (0,0.82) (2.93,-1.84) +- (0,0.80) (3.93,-0.60) +- (0,0.76)};
+\addlegendentry{ternary (TriLM) minus FP16}
+\addplot[only marks, mark=square*, mark size=2.3pt, color=ctrlBlue,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {(1.07,-0.61) +- (0,0.54) (2.07,-0.59) +- (0,0.50) (3.07,-0.74) +- (0,0.50) (4.07,-0.32) +- (0,0.47)};
+\addlegendentry{GPTQ 4-bit (QuantLM) minus FP16}
 \end{axis}
 \end{tikzpicture}"""
 write_standalone_fig('controlledpairs', _body_controlledpairs)
@@ -1110,7 +1139,7 @@ FIGDUMBBELL = (r"""
 \begin{figure}[htbp]
 \centering
 \includegraphics{fig-controlledpairs.pdf}
-\caption{The three controlled pairs of Table~\ref{tab:acc-controlled}: seven-task zero-shot mean for each ternary or 4-bit model (orange) against its full-precision counterpart (blue), in decreasing order of match quality. The Spectra pair lands within 0.6 points; the least-matched Falcon3-1B pair loses 11.5.}
+\caption{Matched Spectra models: difference from FP16 in the seven-task zero-shot mean (primary score) at four sizes, with 95\% paired bootstrap intervals over test items. The shaded band is the $\pm 1$-point margin. The parity reading in Table~\ref{tab:acc-controlled} uses the narrower 90\% intervals. Each point is one trained model.}
 \label{fig:controlledpairs}
 \end{figure}
 """)
@@ -1119,27 +1148,54 @@ FIGDUMBBELL = (r"""
 # the quantizer used in the forward pass and the clipped-identity gradient substituted for
 # its true (almost-everywhere-zero) gradient in the backward pass.
 _body_ste = r"""
-\definecolor{steAccent}{HTML}{D95F0E}
-\definecolor{steDark}{HTML}{334155}
-\begin{tikzpicture}[scale=1]
-\draw[->] (-2.3,0) -- (2.3,0) node[right, font=\scriptsize] {$w$};
-\draw[->] (0,-1.6) -- (0,1.6) node[above, font=\scriptsize] {$q(w)$};
-\draw[thick, color=steAccent] (-2,-1) -- (-0.5,-1);
-\draw[thick, color=steAccent] (-0.5,0) -- (0.5,0);
-\draw[thick, color=steAccent] (0.5,1) -- (2,1);
-\draw[dashed, color=black!40] (-0.5,-1) -- (-0.5,0);
-\draw[dashed, color=black!40] (0.5,0) -- (0.5,1);
-\node[font=\scriptsize] at (-1.7,-1.3) {$-1$};
-\node[font=\scriptsize] at (1.7,1.3) {$+1$};
-\node[font=\scriptsize] at (0,-2.15) {(a) forward pass: the quantizer $q(w)$};
-\begin{scope}[xshift=6.2cm]
-\draw[->] (-2.3,0) -- (2.3,0) node[right, font=\scriptsize] {$w$};
-\draw[->] (0,-0.3) -- (0,1.6) node[above, font=\scriptsize] {gradient};
-\draw[thick, densely dotted, color=black!55] (-2.1,0.05) -- (2.1,0.05);
-\draw[thick, color=steDark] (-2,0) -- (-1,0) -- (-1,1) -- (1,1) -- (1,0) -- (2,0);
-\node[font=\scriptsize, color=steDark, anchor=west] at (0.15,1.15) {STE gradient (used)};
-\node[font=\scriptsize, color=black!55, anchor=west] at (1.15,0.32) {true gradient $\approx 0$ a.e.};
-\node[font=\scriptsize] at (0,-1.0) {(b) backward pass: straight-through estimator};
+\definecolor{stepos}{HTML}{2F5F8F}
+\definecolor{steneg}{HTML}{B5651D}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize,
+  box/.style={draw=black!45, rounded corners=2pt, align=center, minimum height=1.05cm, inner sep=3pt},
+  fwd/.style={->, line width=1pt, stepos},
+  bwd/.style={->, line width=1pt, steneg, dashed}]
+% ---- (a) one training step ----
+\node[anchor=west, font=\small\bfseries] at (0,6.35) {(a) One training step};
+\node[box, text width=2.6cm] (w) at (1.45,4.9) {latent weight $w$\\{\scriptsize full precision}};
+\node[box, text width=2.4cm, fill=black!7] (q) at (6.0,4.9) {quantizer $q$\\{\scriptsize rounds}};
+\node[box, text width=2.4cm] (t) at (10.0,4.9) {$q(w)$\\{\scriptsize $-1$, $0$ or $+1$}};
+\node[box, text width=1.7cm] (l) at (13.55,4.9) {layer\\and loss $L$};
+\draw[fwd] (w) -- (q);
+\draw[fwd] (q) -- (t);
+\draw[fwd] (t) -- (l);
+\draw[bwd] (l.south) -- (13.55,3.55) -- (1.45,3.55) -- (w.south);
+\node[fill=white, text=steneg, inner sep=2pt] at (6.0,3.55) {gradient passes straight through $q$};
+\node[text=stepos, font=\scriptsize] at (3.75,5.17) {forward};
+% ---- (b) forward ----
+\begin{scope}[shift={(3.3,0.35)}]
+\node[anchor=west, font=\small\bfseries] at (-3.3,2.35) {(b) Forward: rounding};
+\fill[black!6] (-0.7,-1.5) rectangle (0.7,1.5);
+\draw[->, black!60] (-2.5,0) -- (2.6,0) node[right] {$w$};
+\draw[->, black!60] (0,-1.7) -- (0,1.75);
+\draw[densely dashed, black!45] (-1.5,-1.5) -- (1.5,1.5);
+\draw[line width=1.8pt, steneg] (-2.3,-1.4) -- (-0.7,-1.4);
+\draw[line width=1.8pt, black!55] (-0.7,0) -- (0.7,0);
+\draw[line width=1.8pt, stepos] (0.7,1.4) -- (2.3,1.4);
+\foreach \x in {-0.7,0.7} {\draw[black!60] (\x,0.07) -- (\x,-0.07);}
+\node[font=\scriptsize] at (-0.72,0.28) {$-0.5$};
+\node[font=\scriptsize] at (0.72,-0.28) {$0.5$};
+\node[text=steneg] at (-1.75,-1.7) {$-1$};
+\node[text=stepos] at (1.9,1.7) {$+1$};
+\node[font=\scriptsize, text=black!55, anchor=west] at (1.05,0.62) {identity};
+\end{scope}
+% ---- (c) backward ----
+\begin{scope}[shift={(11.0,0.35)}]
+\node[anchor=west, font=\small\bfseries] at (-3.0,2.35) {(c) Backward: the substitute};
+\fill[steneg!12] (-1.4,0) rectangle (1.4,1.4);
+\draw[->, black!60] (-2.5,0) -- (2.6,0) node[right] {$w$};
+\draw[->, black!60] (0,-0.35) -- (0,1.85);
+\draw[line width=1.8pt, steneg] (-2.3,0) -- (-1.4,0) -- (-1.4,1.4) -- (1.4,1.4) -- (1.4,0) -- (2.3,0);
+\foreach \x in {-0.7,0.7} {\draw[->, line width=0.9pt, black!55] (\x,0) -- (\x,0.8);}
+\node[font=\scriptsize, text=steneg, anchor=west] at (0.1,1.65) {used: 1};
+\node[font=\scriptsize, text=black!60, align=center] at (0,-1.05)
+  {true derivative of $q$: zero,\\except spikes at $\pm 0.5$};
+\node[font=\scriptsize] at (-1.4,-0.28) {$-1$};
+\node[font=\scriptsize] at (1.4,-0.28) {$1$};
 \end{scope}
 \end{tikzpicture}"""
 write_standalone_fig('ste', _body_ste)
@@ -1147,94 +1203,72 @@ FIGSTE = (r"""
 \begin{figure}[htbp]
 \centering
 \includegraphics{fig-ste.pdf}
-\caption{The straight-through estimator. (a) The forward-pass quantizer, here the ternary rule with thresholds at $\pm 0.5$ of the normalized weight $w$, is piecewise constant with zero true gradient almost everywhere. (b) The backward pass instead propagates a clipped-identity gradient (dark), letting the full-precision shadow weight update despite the quantizer's own zero gradient.}
+\caption{The straight-through estimator. The forward pass rounds the latent weight to three values; the backward pass treats that rounding as the identity within a clipping range, so the latent weight can still be updated.}
 \label{fig:ste}
 \end{figure}
 """)
 
-# Fig: native pgfplots, 100%-stacked bar. Weight-representation share by year, computed
-# directly from data/inventory.csv (Section 4.7): binary's share of new work has fallen
-# since 2024 while ternary has stayed the largest or second-largest category throughout.
-_wy_types = ['ternary', 'binary', 'mixed-partial', 'n/a']
-_wy_counts = {}
+# Fig: share of weight representations by year, one horizontal 100% bar per year.
+_wk = [('ternary', 'Ternary', 'fblue', 'white'), ('binary', 'Binary', 'forange', 'white'),
+       ('mixed-partial', 'Mixed', 'fpale', 'black'), ('n/a', 'No weight format', 'black!12', 'black!70')]
+_wy = {}
 for _r in inv.values():
     _y = _r['year'].strip()
     if _y.isdigit() and int(_y) >= 2023:
-        _wt = _r['weight_repr'].strip() or 'n/a'
-        _row = _wy_counts.setdefault(_y, {t: 0 for t in _wy_types})
-        _row[_wt] += 1
-_wy_years = sorted(_wy_counts)
-_wy_pct = {y: {t: 100.0 * _wy_counts[y][t] / sum(_wy_counts[y].values()) for t in _wy_types} for y in _wy_years}
-_wy_colors = {'ternary': 'wyTernary', 'binary': 'wyBinary', 'mixed-partial': 'wyMixed', 'n/a': 'wyNA'}
-_wy_plots = []
-for _t in _wy_types:
-    _coords = ' '.join(f'({y},{_wy_pct[y][_t]:.1f})' for y in _wy_years)
-    _wy_plots.append(f"\\addplot[fill={_wy_colors[_t]}, draw=black!45] coordinates {{{_coords}}};\n\\addlegendentry{{{_t}}}")
-_body_weightyear = r"""
-\definecolor{wyTernary}{HTML}{2166AC}
-\definecolor{wyBinary}{HTML}{D95F0E}
-\definecolor{wyMixed}{HTML}{6BAED6}
-\definecolor{wyNA}{HTML}{C6DBEF}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.6\textwidth, height=5.2cm,
-  ybar stacked, bar width=28pt,
-  symbolic x coords={""" + ','.join(_wy_years) + r"""},
-  xtick=data, xticklabel style={font=\small},
-  yticklabel style={font=\small}, ylabel={share of works (\%)}, ylabel style={font=\small},
-  ymin=0, ymax=115, ytick={0,20,40,60,80,100}, ymajorgrids, tick align=inside,
-  enlarge x limits=0.25, axis line style={draw=black!45}, grid style={draw=black!10},
-  legend style={font=\scriptsize, at={(0.5,1.12)}, anchor=south, legend columns=4, draw=black!30},
-  legend cell align=left,
-]
-""" + '\n'.join(_wy_plots) + r"""
-\end{axis}
-\end{tikzpicture}"""
-write_standalone_fig('weightyear', _body_weightyear)
-FIGWEIGHTYEAR = (r"""
-\begin{figure}[htbp]
-\centering
-\includegraphics{fig-weightyear.pdf}
-\caption{Weight-representation share by year, each bar normalized to 100\% of that year's works. Binary peaked at a third of new work in 2024 and fell to under a tenth by 2026; ternary stayed largest or second-largest throughout. 2023 (four works) and 2026 (partial year) should be read cautiously.}
-\label{fig:weightyear}
-\end{figure}
-""")
+        _wy.setdefault(_y, {k[0]: 0 for k in _wk})[_r['weight_repr'].strip() or 'n/a'] += 1
+_L = []
+for _i, _y in enumerate(sorted(_wy)):
+    _n = sum(_wy[_y].values())
+    _yy = -0.85 * _i
+    _L.append(r'\node[anchor=east, font=\footnotesize\bfseries] at (-0.15,%.2f) {%s};' % (_yy, _y))
+    _x = 0.0
+    for _key, _name, _col, _ink in _wk:
+        _w = 11.0 * _wy[_y][_key] / _n
+        if not _w:
+            continue
+        _L.append(r'\fill[%s] (%.3f,%.2f) rectangle (%.3f,%.2f);' % (_col, _x, _yy - 0.31, _x + _w, _yy + 0.31))
+        if _w > 0.75:
+            _L.append(r'\node[text=%s] at (%.3f,%.2f) {%d\%%};' % (_ink, _x + _w / 2, _yy, round(100 * _wy[_y][_key] / _n)))
+        _x += _w
+    _L.append(r'\node[anchor=west, text=black!60] at (11.15,%.2f) {%d works};' % (_yy, _n))
+_x = 0.0
+for _key, _name, _col, _ink in _wk:
+    _L.append(r'\fill[%s] (%.2f,0.6) rectangle (%.2f,0.85);' % (_col, _x, _x + 0.3))
+    _L.append(r'\node[anchor=west] at (%.2f,0.72) {%s};' % (_x + 0.36, _name))
+    _x += 2.5
+_tikz('weightyear', _L)
+FIGWEIGHTYEAR = _float('fig-weightyear', 'fig:weightyear',
+    'Weight types by year of first publication. The 2023 bar rests on four works, and 2026 covers January to June.')
 
-# Fig: plain TikZ Euler diagram (not area-proportional), the systems-stack axis (Section
-# 4.5 / 7.4): how many works co-design across algorithm, kernel, and hardware, computed
-# directly from data/inventory.csv's systems_layers column.
+
+# Fig: which layers of the stack each work contributes to, one ranked bar per combination.
 _sl = {}
 for _r in inv.values():
-    _sl[_r['systems_layers'].strip()] = _sl.get(_r['systems_layers'].strip(), 0) + 1
-_body_systemsvenn = r"""
-\definecolor{vennAlgo}{HTML}{2166AC}
-\definecolor{vennKernel}{HTML}{D95F0E}
-\definecolor{vennHW}{HTML}{1BAF7A}
-\begin{tikzpicture}[font=\small]
-\draw[fill=vennAlgo, opacity=0.32, draw=vennAlgo!70!black, thick] (-1,1) circle (1.8);
-\draw[fill=vennKernel, opacity=0.32, draw=vennKernel!70!black, thick] (1,1) circle (1.8);
-\draw[fill=vennHW, opacity=0.32, draw=vennHW!70!black, thick] (0,-0.9) circle (1.8);
-\node[font=\bfseries] at (-2.5,2.7) {algorithm};
-\node[font=\bfseries] at (2.5,2.7) {kernel};
-\node[font=\bfseries] at (0,-3.0) {hardware};
-\node at (-2.1,1.9) {""" + str(_sl.get('algorithm', 0)) + r"""};
-\node at (2.1,1.9) {""" + str(_sl.get('kernel', 0)) + r"""};
-\node at (0,-2.3) {""" + str(_sl.get('hardware', 0)) + r"""};
-\node at (0,1.55) {""" + str(_sl.get('algo+kernel', 0)) + r"""};
-\node at (-1.05,-0.55) {""" + str(_sl.get('algo+hw', 0)) + r"""};
-\node at (1.05,-0.55) {""" + str(_sl.get('kernel+hw', 0)) + r"""};
-\node[font=\bfseries] at (0,0.35) {""" + str(_sl.get('algo+kernel+hw', 0)) + r"""};
-\node[font=\scriptsize] at (0,-4.0) {(""" + str(_sl.get('NA', 0)) + r""" survey works with no systems-stack contribution are not pictured)};
-\end{tikzpicture}"""
-write_standalone_fig('systemsvenn', _body_systemsvenn)
-FIGVENN = (r"""
-\begin{figure}[htbp]
-\centering
-\includegraphics{fig-systemsvenn.pdf}
-\caption{How far down the stack the corpus reaches: co-occurrence of algorithm, kernel, and hardware contributions; areas are illustrative, not proportional to count. Ninety-five works are algorithm only; only five co-design across all three layers.}
-\label{fig:systemsvenn}
-\end{figure}
-""")
+    _k = _r['systems_layers'].strip()
+    _sl[_k] = _sl.get(_k, 0) + 1
+_combos = [('algorithm', (1, 0, 0)), ('hardware', (0, 0, 1)), ('algo+kernel', (1, 1, 0)), ('kernel', (0, 1, 0)),
+           ('algo+kernel+hw', (1, 1, 1)), ('kernel+hw', (0, 1, 1))]
+_combos.sort(key=lambda c: -_sl.get(c[0], 0))
+_top = max(_sl.get(c, 0) for c, _ in _combos)
+_L = []
+for _j, _n in enumerate(['Algorithm', 'Kernel', 'Hardware']):
+    _L.append(r'\node[anchor=base west, rotate=65, font=\footnotesize\bfseries] at (%.2f,0.35) {%s};' % (0.62 * _j - 0.1, _n))
+for _i, (_c, _on) in enumerate(_combos):
+    _y = -0.62 * _i
+    _on_x = [0.62 * _j for _j, v in enumerate(_on) if v]
+    if len(_on_x) > 1:
+        _L.append(r'\draw[fblue, line width=1.2pt] (%.2f,%.2f) -- (%.2f,%.2f);' % (_on_x[0], _y, _on_x[-1], _y))
+    for _j, _v in enumerate(_on):
+        _L.append(r'\fill[%s] (%.2f,%.2f) circle (0.14);' % ('fblue' if _v else 'black!13', 0.62 * _j, _y))
+    _w = 8.8 * _sl.get(_c, 0) / _top
+    _L.append(r'\fill[fblue] (2.1,%.2f) rectangle (%.2f,%.2f);' % (_y - 0.2, 2.1 + _w, _y + 0.2))
+    _L.append(r'\node[anchor=west] at (%.2f,%.2f) {%d};' % (2.18 + _w, _y, _sl.get(_c, 0)))
+_L.append(r'\node[anchor=base west, font=\footnotesize\bfseries] at (2.1,0.35) {Works};')
+_tikz('systemsvenn', _L)
+FIGVENN = _float('fig-systemsvenn', 'fig:systemsvenn',
+    'Layers of the stack that each work contributes to. Only %d works span all three; %d surveys with no systems '
+    'contribution are not shown.' % (_sl.get('algo+kernel+hw', 0), _sl.get('NA', 0)))
+
 
 ORDER = ['01-introduction', '02-background', '03-methodology', '04-taxonomy', '05-architecture',
          '06-training', '07-systems', '07b-benchmarking', '08-applications', '09-reproduction',
@@ -1247,7 +1281,7 @@ AFTER = {
  '05-architecture': '\n' + FIG4 + '\n',
  '07-systems': '\n' + FIGVENN + '\n',
  '07b-benchmarking': '\n\n' + T5 + '\n' + FIGBITS + '\n',
- '09-reproduction': '\n' + FIGDUMBBELL + '\n' + FIG5 + '\n',
+ '09-reproduction': '\n' + FIG5 + '\n',
 }
 # Full authorship lives only in a local, gitignored override file (local/authors_full.tex)
 # so the tracked script and the public repo never carry the co-author's name pre-publication;
@@ -1298,33 +1332,32 @@ PREAMBLE = r"""\documentclass[11pt]{article}
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent Large language models whose linear-layer weights are constrained to
-binary $\{-1,+1\}$ or ternary $\{-1,0,+1\}$ turn the dominant matrix
-multiplication into addition. The centre of gravity is the native paradigm, which
-imposes that constraint during training; adjacent post-training and
-quantization-aware routes target the same one-to-two-bit range. This paper is a curated,
-open-access survey of 135 works from 2023 to 2026, organized on a taxonomy and a common
-effective-bits accounting, together with an independent re-measurement of the flagship
-open model's headline claims and, where open matched checkpoints exist, a controlled test
-of the accuracy claim. In a matched comparison, a native ternary model against its FP16
-counterpart at the same parameter count, tokenizer, and training data, the two land
-within 0.6 points on a seven-task zero-shot suite at the 2.4-billion-parameter scale,
-with the ternary model's perplexity about 14\% higher: downstream parity, worse
-language-modeling loss. Post-hoc 4-bit quantization of a full-precision model loses more
-of the suite than that, and a 1.58-bit model at the one-billion-parameter scale loses
-much more; this is consistent with, but too thin a basis alone to establish, a scale
-dependence for the parity result, and whether it holds beyond the measured regime is
-untested. On efficiency the finding is pointed: on
-one commodity x86 machine a standard 4-bit quantization of the full-precision baseline
-matched or beat the flagship 1-bit model on decode speed and on-disk size and was
-comparable on per-token energy, and held close on the accuracy tasks checked, leaving the
-1-bit model only a 24-to-27\% smaller resident set; its efficiency case at this scale
-holds against half precision and an 8-bit baseline but not against 4-bit, and a GPU and a
-second machine are untested. The reference CPU
-runtime, moreover, does not run the flagship model correctly as documented, needing a
-one-line activation fix, a sign the open deployment path is still immature. The
-activation-precision floor and training stability at frontier scale remain the field's
-open problems.
+\noindent Large language models spend much of their computing effort on matrix
+multiplication. This cost can be reduced by limiting the weights in the main layers to two values,
+$\{-1,+1\}$ (binary), or three values, $\{-1,0,+1\}$ (ternary). Multiplication by these
+weights then becomes simple addition and subtraction. We focus on native models, which are
+trained with this limit from the start. We also cover methods that convert existing models
+to between one and two bits per weight. This paper is a curated, open-access survey of 145 works from 2023 to 2026. It
+organizes them in a taxonomy, separates nominal bit-width, stored bits, and whole-model
+size, and re-evaluates accuracy and efficiency independently. We compare native ternary,
+FP16, and GPTQ 4-bit models with matched parameter counts and training data at 1.1, 1.5,
+2.4, and 3.9 billion parameters, using the mean of seven zero-shot tasks and a 1-point
+margin that was fixed after the 2.4-billion results were known. The ternary model falls
+short of FP16 by more than this margin at the three smaller sizes, by 3.2, 3.7, and 1.8
+points. At 3.9 billion the 0.6-point difference is inconclusive, so parity is not shown at
+any size. At 2.4 billion the answer depends on the metric: with plain accuracy the gap is
+0.6 points. The 4-bit models, which use more bits per weight, trail FP16 by 0.3 to 0.7
+points. With one run per model and four sizes, we cannot say how the gap changes with
+scale. On one x86 laptop, the released file of the main open 1-bit model decoded 2.2 to
+2.4 times as fast as a half-precision build of a smaller baseline model. It was no better
+in decode speed or file size than three 4-bit builds of that baseline, and it used less
+memory than they did only with memory-mapped loading. Storing only its 16-bit embedding in
+8 bits gave a smaller file that used less memory, was at least as fast as those builds, and
+was within 0.33 points of the released file's accuracy. Run through the same software, the
+released file scored 3.9 points above the 4-bit k-quant file, although these are two
+different models. The reference CPU runtime also needed a model-specific activation fix to
+run this model correctly. How low activation precision can go, and whether training stays
+stable at very large scales, remain open problems.
 \end{abstract}
 
 \noindent\textbf{Index Terms:} 1-bit and 1.58-bit language models, BitNet,
@@ -1338,6 +1371,14 @@ for name in ORDER:
     body.append('\n%% ===== ' + name + '\n' + convert_file(os.path.join('draft', name + '.md'), tag))
     if name in AFTER:
         body.append(AFTER[name])
+FUNDING = (r"""
+
+\section*{Funding}
+
+The Researchers would like to thank the Deanship of Graduate Studies and Scientific
+Research at Qassim University (\url{https://www.qu.edu.sa}) for financial support
+(QU-APC-2026).
+""")
 CODE_AVAILABILITY = (r"""
 
 \section*{Code and Data Availability}
@@ -1347,9 +1388,9 @@ script, the pinned environment files (harness and repository commits, Hugging Fa
 checkpoint revisions, and the one-line runtime fix of Section~10.3), and the raw
 per-configuration logs behind every number reported in Section~10, is publicly available
 at \href{https://github.com/habibullahmanzoor/1-Bit-Survey}{https://github.com/habibullahmanzoor/1-Bit-Survey}.
-The same repository holds the 140-work taxonomy classification behind Table~1, the
+The same repository holds the 150-work taxonomy classification behind Table~1, the
 headline-results data behind Table~2, and the scripts that assemble this manuscript from
-its source. The 140 works classified in Table~1 are open-access (Section~3.1) but are
+its source. The 150 works classified in Table~1 are open-access (Section~3.1) but are
 indexed there by title and source URL rather than redistributed, since open-access status
 does not confer redistribution rights.
 """)
@@ -1365,10 +1406,31 @@ third-party software and released model checkpoints directly, not by the AI assi
 All AI-assisted output was reviewed and verified by the authors, who take full
 responsibility for the content and conclusions of this manuscript.
 """)
-TAIL = (CODE_AVAILABILITY + DECLARATION +
+TAIL = (FUNDING + CODE_AVAILABILITY + DECLARATION +
         '\n\n\\bibliographystyle{unsrtnat}  %% numbered in ascending order of first citation\n'
         '\\bibliography{references}\n\\end{document}\n')
 doc = PREAMBLE + '\n'.join(body) + TAIL
+# the matched-comparison figure sits with its discussion, ahead of the next subsection
+_after_fig = r'\subsubsection{Less-controlled pairings}'
+assert doc.count(_after_fig) == 1
+doc = doc.replace(_after_fig, FIGDUMBBELL + '\n' + _after_fig)
+
+def _wide_figure(name, label, caption):
+    return ('\n\\begin{figure}[htbp]\n\\centering\n\\includegraphics[width=\\textwidth]{%s.pdf}\n'
+            '\\caption{%s}\n\\label{%s}\n\\end{figure}\n' % (name, caption, label))
+
+
+FIGFRAME = _wide_figure('fig-story', 'fig:framework',
+    'Ternary weights from training to measurement, and the breadth of the surveyed work. Weight values '
+    'in the grids are illustrative; sizes, speeds (decode, eight threads), scores (seven-task mean) and '
+    'counts are those reported in this paper.')
+FIGEVAL = _wide_figure('fig-evaldesign', 'fig:evaldesign',
+    'Design of the re-evaluation. Matched Spectra models answer the accuracy question. The GGUF files that are '
+    'timed are also measured for memory, and four of them are scored for accuracy, through one runtime. The '
+    'less-controlled pairings of Section~10.3 are not shown.')
+for _before, _fig in [(r'\subsection{Related surveys}', FIGFRAME), (r'\subsection{Accuracy results}', FIGEVAL)]:
+    assert doc.count(_before) == 1, _before
+    doc = doc.replace(_before, _fig + '\n' + _before)
 
 # --- global tidy passes ---
 # merge adjacent \cite commands that ended up split across a wrapped line

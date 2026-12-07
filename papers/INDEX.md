@@ -98,6 +98,22 @@ Per **Rule R1** (`../CLAUDE.md`): every paper cited/referenced in this survey is
 
 ---
 
+## Revision of 2026-11-30 (after journal review)
+
+**Corpus change.** CAGE (`2025_Tabesh_CAGE-curvature-aware-gradient-estimation.pdf`) targets 3 and 4 bits only, so it left the corpus under the two-bits-or-fewer rule; it stays archived and is cited for context. `2025_MiniCPMTeam_minicpm4-ultra-efficient-llms-end-devices.pdf` (arXiv 2506.07900, BitCPM4), earlier set aside as borderline, is now in the corpus. The total stays 140.
+
+**Archived and cited for context only (not in `data/inventory.csv`):**
+
+| local_file | arXiv | title |
+|---|---|---|
+| 2023_Dettmers_qlora-nf4.pdf | 2305.14314 | QLoRA: Efficient Finetuning of Quantized LLMs |
+| 2022_Frantar_gptq.pdf | 2210.17323 | GPTQ: Accurate Post-Training Quantization |
+| 2023_Lin_awq.pdf | 2306.00978 | AWQ: Activation-aware Weight Quantization |
+| _web/2026-11-30_eleutherai-lm-evaluation-harness.md | github.com/EleutherAI/lm-evaluation-harness | evaluation harness |
+| _web/2026-11-30_llamacpp-pr1684_k-quants.md | ggml-org/llama.cpp #1684 | k-quant formats |
+| _web/2026-11-30_falcon3-1b-instruct-1.58bit_hf-card.md | huggingface.co/tiiuae/Falcon3-1B-Instruct-1.58bit | checkpoint lineage |
+| _web/2026-11-30_microsoft-BitNet-issue588_ffn-activation.md | microsoft/BitNet #588 | prior report of the activation defect |
+
 ## EXCLUDED under R1 — no downloadable OA copy → not cited anywhere in the survey
 
 | work | why excluded |
@@ -147,3 +163,28 @@ Grouped; `local_file` = `<year>_<author-or-slug>_<slug>.pdf` in this folder. Cod
 **Modalities / apps / security:** 2506.14435 MoTE · 2506.03515 BitTTS · 2505.21245 One-bit ASR · 2504.06298 VLM ternarization · 2411.15438 Ternary Weight Embedding · 2506.00528 Ultra-Quantisation · 2411.13757 GenBFA
 **Systems / HW:** 2511.13676 T-SAR · 2502.16473 TerEffic · 2504.16266 TeLLMe · 2605.06485 Litespark · 2505.06461 CPU>GPU on-device · 2504.02118 LLMPi
 **Positioning:** 2505.01043 Low-Precision Training of LLMs (**IEEE TPAMI 2025** — 3rd overlapping survey)
+
+## Revision of 2026-12-01
+
+- Web snapshot: _web/2026-12-01_qwen2.5-1.5b-instruct-gguf_hf-card.md (Qwen/Qwen2.5-1.5B-Instruct-GGUF, source of the FP16, Q8_0 and Q4_K_M files).
+
+## Revision of 2026-12-07: eligibility re-applied
+
+Included (PDFs archived, rows in data/inventory.csv): Squeeze10-LLM, LUQ, ADiP, D-Legion,
+SPARQLe, openPangu quantization study, MatMul-free on Loihi 2, Density-Field SSM,
+Reservoir MatMul-free LM, MemeBQ.
+
+### EXCLUDED in this pass (not cited)
+
+| work | why |
+|---|---|
+| MoBiE (arXiv 2604.06798) | Withdrawn by its author (v4 notice cites derivation errors). |
+| SlideSparse (2603.05232) | No kernel for weights of two bits or fewer. |
+| BiSpikCLM (2605.13859) | Binary/ternary spikes, not low-bit weights. |
+| ALS-POTQ training (2302.14458) | Five-bit power-of-two weights. |
+| Curiosity-driven quantized MoE (2511.11743) | Audio classification; no language model. |
+| Bits for Privacy (2512.15335) | Image classification; no language model. |
+| Strassen-Tile (2503.12211) | Not a quantization method. |
+| Omni-LUT (ISCA 2026) | No open-access copy; eligibility not established. |
+| SingularBit (ISCA 2026, 10.1109/isca66397.2026.00079) | Eligible on its abstract; no open-access copy. |
+| HoloLUT (GLSVLSI 2026, 10.1145/3787109.3815208) | Eligible on its abstract; publisher marks it open access but blocks automated download. Can be added if downloaded by hand. |

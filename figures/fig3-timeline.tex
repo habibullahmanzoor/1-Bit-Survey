@@ -1,0 +1,86 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\definecolor{kt}{HTML}{3B6EA5}
+\definecolor{kp}{HTML}{B7791F}
+\definecolor{ks}{HTML}{2F7F73}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+\fill[kt] (8.0,8.0) circle (1.1);
+\node[anchor=west, font=\footnotesize] at (10.0,8.0) {Training and scaling};
+\fill[kp] (56.0,8.0) circle (1.1);
+\node[anchor=west, font=\footnotesize] at (58.0,8.0) {Post-training};
+\fill[ks] (104.0,8.0) circle (1.1);
+\node[anchor=west, font=\footnotesize] at (106.0,8.0) {Kernels and hardware};
+\node[anchor=west, font=\large\bfseries] at (0,-3.6) {2023};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-3.6) {Oct};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-4.9) {BitNet};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-4.9) {binary weights trained from scratch};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-10.8) {Oct};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-12.1) {PB-LLM};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-12.1) {partial binarization of trained models};
+\node[anchor=west, font=\large\bfseries] at (0,-21.0) {2024};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-21.0) {Feb};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-22.3) {BiLLM};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-22.3) {about 1-bit post-training quantization};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-28.2) {Feb};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-29.5) {BitNet b1.58};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-29.5) {ternary weights trained from scratch};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-35.4) {Jun};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-36.7) {MatMul-free LM};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-36.7) {removes matrix multiplication};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-42.6) {Jul};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-43.9) {Spectra};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-43.9) {open suite of ternary models};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-49.8) {Oct};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-51.1) {bitnet.cpp};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-51.1) {CPU kernels for ternary inference};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-57.0) {Nov};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-58.3) {BitNet a4.8};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-58.3) {4-bit activations};
+\node[anchor=west, font=\large\bfseries] at (0,-67.2) {2025};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-67.2) {Feb};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-68.5) {ParetoQ};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-68.5) {one framework for 1 to 4 bits};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-74.4) {Apr};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-75.7) {BitNet 2B4T};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-75.7) {open 2B-parameter native model};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-81.6) {Apr};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-82.9) {BitNet v2};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-82.9) {native 4-bit activations};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-88.8) {Jun};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-90.1) {BitCPM4};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-90.1) {ternary training from a full-precision start};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-96.0) {Sep};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-97.3) {BitROM};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-97.3) {ternary compute-in-ROM accelerator};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-103.2) {Oct};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-104.5) {PT2-LLM};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-104.5) {ternary post-training quantization};
+\node[anchor=west, font=\large\bfseries] at (0,-113.4) {2026};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-113.4) {Jan};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-114.7) {Sherry};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-114.7) {1.25-bit ternary packing};
+\node[anchor=east, font=\footnotesize, text=black!55] at (32.0,-120.6) {Mar};
+\node[anchor=base west, font=\small\bfseries] at (40.0,-121.9) {Sparse-BitNet};
+\node[anchor=base west, font=\small, text=black!70] at (70.0,-121.9) {ternary weights with structured sparsity};
+\draw[black!35, line width=0.8pt] (36.0,0.0) -- (36.0,-124.2);
+\fill[kt] (36.0,-3.6) circle (1.5);
+\fill[kp] (36.0,-10.8) circle (1.5);
+\fill[kp] (36.0,-21.0) circle (1.5);
+\fill[kt] (36.0,-28.2) circle (1.5);
+\fill[kt] (36.0,-35.4) circle (1.5);
+\fill[kt] (36.0,-42.6) circle (1.5);
+\fill[ks] (36.0,-49.8) circle (1.5);
+\fill[kt] (36.0,-57.0) circle (1.5);
+\fill[kt] (36.0,-67.2) circle (1.5);
+\fill[kt] (36.0,-74.4) circle (1.5);
+\fill[kt] (36.0,-81.6) circle (1.5);
+\fill[kt] (36.0,-88.8) circle (1.5);
+\fill[ks] (36.0,-96.0) circle (1.5);
+\fill[kp] (36.0,-103.2) circle (1.5);
+\fill[ks] (36.0,-113.4) circle (1.5);
+\fill[kt] (36.0,-120.6) circle (1.5);
+\end{tikzpicture}
+\end{document}

@@ -138,3 +138,14 @@
 2026_Lin_vitallm-ternary-accelerator.pdf	arXiv:2604.27396	VitaLLM: A Versatile, Ultra-Compact Ternary LLM Accelerator with Dependency-Aware Scheduling
 2026_Kang_bittp-trajectory-prediction.pdf	arXiv:2605.29705	BitTP: The Lightweight Trajectory Prediction Model with BitLLM for Edge-Devices
 2026_Abdalla_sage-ptq-graph-guided.pdf	arXiv:2606.05429	Minimizing the Hidden Cost of Scales: Graph-Guided Ultra-Low-Bit Quantization for Large Language Models
+2025_MiniCPMTeam_minicpm4-ultra-efficient-llms-end-devices.pdf	arXiv:2506.07900	MiniCPM4: Ultra-Efficient LLMs on End Devices
+2025_Zhu_squeeze10-llm-staged-mixed-precision.pdf	arXiv:2507.18073	Squeeze10-LLM: Squeezing LLMs' Weights by 10 Times via a Staged Mixed-Precision Quantization Method
+2025_Bhatnagar_luq-layerwise-ultra-low-bit-mllm.pdf	arXiv:2509.23729	LUQ: Layerwise Ultra-Low Bit Quantization for Multimodal Large Language Models
+2025_Abdelmaksoud_adip-adaptive-precision-systolic-array.pdf	arXiv:2510.10623	ADiP: Adaptive-Precision Systolic Array for Matrix Multiplication Acceleration
+2026_Abdelmaksoud_d-legion-many-core-quantized-llm.pdf	arXiv:2602.06252	D-Legion: A Scalable Many-Core Architecture for Accelerating Matrix Multiplication in Quantized LLMs
+2026_Parvathy_sparqle-sub-precision-activation.pdf	arXiv:2606.00365	SPARQLe: Sub-Precision Activation Representation for Quantized LLM Inference
+2026_Shi_openpangu-quantization-ascend-npus.pdf	arXiv:2606.21257	An Empirical Study of openPangu Quantization on Ascend NPUs
+2025_Abreu_neuromorphic-matmul-free-loihi2.pdf	arXiv:2503.18002	Neuromorphic Principles for Efficient Large Language Models on Intel Loihi 2
+2026_Shinde_density-field-ssm-1bit-distillation.pdf	arXiv:2606.10932	Density Field State Space Models: 1-Bit Distillation, Efficient Inference, and Knowledge Organization in Mamba-2
+2025_Shiratsuchi_reservoir-matmul-free-lm.pdf	arXiv:2512.23145	Reservoir Computing inspired Matrix Multiplication-free Language Model
+2026_Wang_memebq-memory-efficient-binary-quantization.pdf		MemeBQ: Memory Efficient Binary Quantization of LLMs

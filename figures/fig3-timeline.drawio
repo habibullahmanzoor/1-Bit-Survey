@@ -147,7 +147,7 @@ scaling analysis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;font
           <mxGeometry x="436" y="572" width="230" height="67" as="geometry" />
         </mxCell>
         <mxCell id="c5_2" value="• QuEST (stable W1A1)
-• CAGE (curvature-aware STE)
+• BitCPM4 (QAT from FP init)
 • ParetoQ (unified 1-4 bit)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#d1d5db;fontColor=#374151;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
           <mxGeometry x="672" y="572" width="230" height="67" as="geometry" />
         </mxCell>

@@ -1,0 +1,125 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\definecolor{muted}{gray}{0.45}
+\definecolor{bar}{gray}{0.38}
+\definecolor{light}{gray}{0.80}
+\definecolor{a0}{HTML}{3B6EA5}
+\definecolor{a1}{HTML}{B7791F}
+\definecolor{a2}{HTML}{2F7F73}
+\definecolor{a3}{HTML}{7A5C99}
+\definecolor{a4}{HTML}{A4513F}
+\definecolor{a5}{HTML}{5B6777}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize]
+\node[anchor=base west, font=\small\bfseries, text=a0] at (-1.0,-3.4) {(1) Weight representation};
+\draw[a0, line width=0.8pt] (0.0,-5.0) -- (76.0,-5.0);
+\node[anchor=west, text=black] at (-1.0,-8.8) {Ternary \{-1, 0, +1\}};
+\fill[a0] (47.0,-7.55) rectangle (67.00,-10.15);
+\node[anchor=east, text=black] at (77.0,-8.8) {68};
+\node[anchor=west, text=black] at (-1.0,-13.5) {Binary \{-1, +1\}};
+\fill[a0] (47.0,-12.25) rectangle (57.29,-14.85);
+\node[anchor=east, text=black] at (77.0,-13.5) {35};
+\node[anchor=west, text=black] at (-1.0,-18.2) {Mixed / partial};
+\fill[a0] (47.0,-16.95) rectangle (53.76,-19.55);
+\node[anchor=east, text=black] at (77.0,-18.2) {23};
+\node[anchor=west, text=muted] at (-1.0,-23.0) {Not applicable};
+\fill[light] (47.0,-21.65) rectangle (54.06,-24.25);
+\node[anchor=east, text=muted] at (77.0,-23.0) {24};
+\node[anchor=base west, font=\small\bfseries, text=a1] at (-1.0,-34.7) {(2) Training paradigm};
+\draw[a1, line width=0.8pt] (0.0,-36.3) -- (76.0,-36.3);
+\node[anchor=west, text=black] at (-1.0,-40.1) {Native, from scratch};
+\fill[a1] (47.0,-38.85) rectangle (58.43,-41.45);
+\node[anchor=east, text=black] at (77.0,-40.1) {28};
+\node[anchor=west, text=black] at (-1.0,-44.9) {Continual QAT};
+\fill[a1] (47.0,-43.55) rectangle (48.22,-46.15);
+\node[anchor=east, text=black] at (77.0,-44.9) {3};
+\node[anchor=west, text=black] at (-1.0,-49.5) {QAT fine-tuning};
+\fill[a1] (47.0,-48.25) rectangle (62.10,-50.85);
+\node[anchor=east, text=black] at (77.0,-49.5) {37};
+\node[anchor=west, text=black] at (-1.0,-54.2) {Post-training quantization};
+\fill[a1] (47.0,-52.95) rectangle (60.47,-55.55);
+\node[anchor=east, text=black] at (77.0,-54.2) {33};
+\node[anchor=west, text=muted] at (-1.0,-58.9) {Not a training method};
+\fill[light] (47.0,-57.65) rectangle (67.00,-60.25);
+\node[anchor=east, text=muted] at (77.0,-58.9) {49};
+\node[anchor=base west, font=\small\bfseries, text=a2] at (-1.0,-70.7) {(3) Components quantized};
+\draw[a2, line width=0.8pt] (0.0,-72.3) -- (76.0,-72.3);
+\node[anchor=west, text=black] at (-1.0,-76.1) {Weights only};
+\fill[a2] (47.0,-74.85) rectangle (67.00,-77.45);
+\node[anchor=east, text=black] at (77.0,-76.1) {86};
+\node[anchor=west, text=black] at (-1.0,-80.8) {Weights + activations};
+\fill[a2] (47.0,-79.55) rectangle (53.98,-82.15);
+\node[anchor=east, text=black] at (77.0,-80.8) {30};
+\node[anchor=west, text=black] at (-1.0,-85.5) {Activations only};
+\fill[a2] (47.0,-84.25) rectangle (47.47,-86.85);
+\node[anchor=east, text=black] at (77.0,-85.5) {2};
+\node[anchor=west, text=muted] at (-1.0,-90.2) {Not applicable};
+\fill[light] (47.0,-88.95) rectangle (54.44,-91.55);
+\node[anchor=east, text=muted] at (77.0,-90.2) {32};
+\node[anchor=base west, font=\small\bfseries, text=a3] at (87.0,-3.4) {(4) Optimization mechanism};
+\draw[a3, line width=0.8pt] (88.0,-5.0) -- (164.0,-5.0);
+\node[anchor=west, text=black] at (87.0,-8.8) {Scaled STE and variants};
+\fill[a3] (135.0,-7.55) rectangle (153.26,-10.15);
+\node[anchor=east, text=black] at (165.0,-8.8) {$\sim$21};
+\node[anchor=west, text=black] at (87.0,-13.5) {STE as object of study};
+\fill[a3] (135.0,-12.25) rectangle (139.35,-14.85);
+\node[anchor=east, text=black] at (165.0,-13.5) {$\sim$5};
+\node[anchor=west, text=black] at (87.0,-18.2) {Distillation-driven};
+\fill[a3] (135.0,-16.95) rectangle (147.17,-19.55);
+\node[anchor=east, text=black] at (165.0,-18.2) {$\sim$14};
+\node[anchor=west, text=black] at (87.0,-23.0) {Reconstruction / calibration};
+\fill[a3] (135.0,-21.65) rectangle (155.00,-24.25);
+\node[anchor=east, text=black] at (165.0,-23.0) {$\sim$23};
+\node[anchor=west, text=black] at (87.0,-27.7) {Rotation / incoherence};
+\fill[a3] (135.0,-26.35) rectangle (141.09,-28.95);
+\node[anchor=east, text=black] at (165.0,-27.7) {$\sim$7};
+\node[anchor=west, text=black] at (87.0,-32.4) {Decomposition / factorization};
+\fill[a3] (135.0,-31.05) rectangle (144.57,-33.65);
+\node[anchor=east, text=black] at (165.0,-32.4) {$\sim$11};
+\node[anchor=west, text=black] at (87.0,-37.1) {Stochastic rounding, no STE};
+\fill[a3] (135.0,-35.75) rectangle (135.87,-38.35);
+\node[anchor=east, text=black] at (165.0,-37.1) {1};
+\node[anchor=west, text=black] at (87.0,-41.8) {Sparsity-coupled};
+\fill[a3] (135.0,-40.45) rectangle (139.35,-43.05);
+\node[anchor=east, text=black] at (165.0,-41.8) {$\sim$5};
+\node[anchor=base west, font=\small\bfseries, text=a4] at (87.0,-53.5) {(5) Systems stack};
+\draw[a4, line width=0.8pt] (88.0,-55.1) -- (164.0,-55.1);
+\node[anchor=west, text=black] at (87.0,-59.0) {Algorithm only};
+\fill[a4] (135.0,-57.65) rectangle (155.00,-60.25);
+\node[anchor=east, text=black] at (165.0,-59.0) {100};
+\node[anchor=west, text=black] at (87.0,-63.7) {+ custom kernel};
+\fill[a4] (135.0,-62.35) rectangle (140.20,-64.95);
+\node[anchor=east, text=black] at (165.0,-63.7) {26};
+\node[anchor=west, text=black] at (87.0,-68.3) {+ custom hardware};
+\fill[a4] (135.0,-67.05) rectangle (139.00,-69.65);
+\node[anchor=east, text=black] at (165.0,-68.3) {20};
+\node[anchor=west, text=muted] at (87.0,-73.0) {Not applicable};
+\fill[light] (135.0,-71.75) rectangle (135.80,-74.35);
+\node[anchor=east, text=muted] at (165.0,-73.0) {4};
+\node[anchor=base west, font=\small\bfseries, text=a5] at (87.0,-84.8) {Secondary cut: modality};
+\draw[a5, line width=0.8pt] (88.0,-86.4) -- (164.0,-86.4);
+\node[anchor=west, text=black] at (87.0,-90.2) {Text-decoder LLM};
+\fill[a5] (135.0,-88.95) rectangle (155.00,-91.55);
+\node[anchor=east, text=black] at (165.0,-90.2) {75};
+\node[anchor=west, text=black] at (87.0,-95.0) {Systems, kernels, hardware};
+\fill[a5] (135.0,-93.65) rectangle (142.73,-96.25);
+\node[anchor=east, text=black] at (165.0,-95.0) {29};
+\node[anchor=west, text=black] at (87.0,-99.7) {Theory, analysis, surveys};
+\fill[a5] (135.0,-98.35) rectangle (139.00,-100.95);
+\node[anchor=east, text=black] at (165.0,-99.7) {15};
+\node[anchor=west, text=black] at (87.0,-104.3) {VLM / VLA / MoE};
+\fill[a5] (135.0,-103.05) rectangle (136.87,-105.65);
+\node[anchor=east, text=black] at (165.0,-104.3) {7};
+\node[anchor=west, text=black] at (87.0,-109.0) {Embedding + speech};
+\fill[a5] (135.0,-107.75) rectangle (136.33,-110.35);
+\node[anchor=east, text=black] at (165.0,-109.0) {5};
+\node[anchor=west, text=black] at (87.0,-113.8) {State-space / Mamba};
+\fill[a5] (135.0,-112.45) rectangle (135.80,-115.05);
+\node[anchor=east, text=black] at (165.0,-113.8) {3};
+\node[anchor=west, text=black] at (87.0,-118.5) {Other};
+\fill[a5] (135.0,-117.15) rectangle (139.27,-119.75);
+\node[anchor=east, text=black] at (165.0,-118.5) {16};
+\end{tikzpicture}
+\end{document}

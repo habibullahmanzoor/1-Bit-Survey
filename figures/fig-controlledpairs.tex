@@ -11,22 +11,25 @@
 \definecolor{ctrlBlue}{HTML}{2166AC}
 \begin{tikzpicture}
 \begin{axis}[
-  width=0.85\textwidth, height=4.6cm,
-  xlabel={seven-task zero-shot mean accuracy}, xlabel style={font=\small},
-  xmin=42, xmax=63, xmajorgrids, grid style={draw=black!10},
-  symbolic y coords={{Falcon3-1B (1.58-bit vs bf16)},{Qwen2.5-1.5B (nf4 vs bf16)},{Spectra 2.4B (ternary vs FP16)}},
-  ytick=data, yticklabel style={font=\small}, y dir=reverse,
-  axis line style={draw=black!45}, tick align=outside,
-  legend style={font=\scriptsize, at={(0.98,0.97)}, anchor=north east, draw=black!30},
+  width=0.85\textwidth, height=6cm,
+  xlabel={model size (billion parameters)}, xlabel style={font=\small},
+  ylabel={difference from FP16 (points)}, ylabel style={font=\small},
+  xmin=0.5, xmax=4.5, xtick={1,2,3,4}, xticklabels={1.1,1.5,2.4,3.9},
+  ymin=-5, ymax=1.5, ymajorgrids, grid style={draw=black!10},
+  tick label style={font=\small}, axis line style={draw=black!45}, tick align=outside,
+  legend style={font=\scriptsize, at={(0.98,0.04)}, anchor=south east, draw=black!30},
   legend cell align=left,
 ]
-\addplot[only marks, mark=*, mark size=3pt, color=ctrlOrange] coordinates {(45.69,{Falcon3-1B (1.58-bit vs bf16)}) (57.33,{Qwen2.5-1.5B (nf4 vs bf16)}) (51.49,{Spectra 2.4B (ternary vs FP16)})};
-\addlegendentry{ternary / 4-bit}
-\addplot[only marks, mark=*, mark size=3pt, color=ctrlBlue] coordinates {(57.22,{Falcon3-1B (1.58-bit vs bf16)}) (60.00,{Qwen2.5-1.5B (nf4 vs bf16)}) (52.05,{Spectra 2.4B (ternary vs FP16)})};
-\addlegendentry{full precision}
-\draw[black!40] (axis cs:45.69,{Falcon3-1B (1.58-bit vs bf16)}) -- (axis cs:57.22,{Falcon3-1B (1.58-bit vs bf16)});
-\draw[black!40] (axis cs:57.33,{Qwen2.5-1.5B (nf4 vs bf16)}) -- (axis cs:60.00,{Qwen2.5-1.5B (nf4 vs bf16)});
-\draw[black!40] (axis cs:51.49,{Spectra 2.4B (ternary vs FP16)}) -- (axis cs:52.05,{Spectra 2.4B (ternary vs FP16)});
+\fill[black!8] (axis cs:0.5,-1) rectangle (axis cs:4.5,1);
+\draw[black!50] (axis cs:0.5,0) -- (axis cs:4.5,0);
+\addplot[only marks, mark=*, mark size=2.5pt, color=ctrlOrange,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {(0.93,-3.15) +- (0,0.81) (1.93,-3.70) +- (0,0.82) (2.93,-1.84) +- (0,0.80) (3.93,-0.60) +- (0,0.76)};
+\addlegendentry{ternary (TriLM) minus FP16}
+\addplot[only marks, mark=square*, mark size=2.3pt, color=ctrlBlue,
+  error bars/.cd, y dir=both, y explicit]
+  coordinates {(1.07,-0.61) +- (0,0.54) (2.07,-0.59) +- (0,0.50) (3.07,-0.74) +- (0,0.50) (4.07,-0.32) +- (0,0.47)};
+\addlegendentry{GPTQ 4-bit (QuantLM) minus FP16}
 \end{axis}
 \end{tikzpicture}
 \end{document}

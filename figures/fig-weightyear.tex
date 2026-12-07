@@ -7,30 +7,55 @@
 \pgfplotsset{compat=1.16}
 \begin{document}
 
-\definecolor{wyTernary}{HTML}{2166AC}
-\definecolor{wyBinary}{HTML}{D95F0E}
-\definecolor{wyMixed}{HTML}{6BAED6}
-\definecolor{wyNA}{HTML}{C6DBEF}
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.6\textwidth, height=5.2cm,
-  ybar stacked, bar width=28pt,
-  symbolic x coords={2023,2024,2025,2026},
-  xtick=data, xticklabel style={font=\small},
-  yticklabel style={font=\small}, ylabel={share of works (\%)}, ylabel style={font=\small},
-  ymin=0, ymax=115, ytick={0,20,40,60,80,100}, ymajorgrids, tick align=inside,
-  enlarge x limits=0.25, axis line style={draw=black!45}, grid style={draw=black!10},
-  legend style={font=\scriptsize, at={(0.5,1.12)}, anchor=south, legend columns=4, draw=black!30},
-  legend cell align=left,
-]
-\addplot[fill=wyTernary, draw=black!45] coordinates {(2023,50.0) (2024,33.3) (2025,51.6) (2026,48.5)};
-\addlegendentry{ternary}
-\addplot[fill=wyBinary, draw=black!45] coordinates {(2023,25.0) (2024,33.3) (2025,21.0) (2026,9.1)};
-\addlegendentry{binary}
-\addplot[fill=wyMixed, draw=black!45] coordinates {(2023,25.0) (2024,11.1) (2025,16.1) (2026,18.2)};
-\addlegendentry{mixed-partial}
-\addplot[fill=wyNA, draw=black!45] coordinates {(2023,0.0) (2024,22.2) (2025,11.3) (2026,24.2)};
-\addlegendentry{n/a}
-\end{axis}
+\definecolor{fblue}{HTML}{2F5F8F}
+\definecolor{forange}{HTML}{B5651D}
+\definecolor{fpale}{HTML}{C9D6E3}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize]
+\node[anchor=east, font=\footnotesize\bfseries] at (-0.15,-0.00) {2023};
+\fill[fblue] (0.000,-0.31) rectangle (5.500,0.31);
+\node[text=white] at (2.750,-0.00) {50\%};
+\fill[forange] (5.500,-0.31) rectangle (8.250,0.31);
+\node[text=white] at (6.875,-0.00) {25\%};
+\fill[fpale] (8.250,-0.31) rectangle (11.000,0.31);
+\node[text=black] at (9.625,-0.00) {25\%};
+\node[anchor=west, text=black!60] at (11.15,-0.00) {4 works};
+\node[anchor=east, font=\footnotesize\bfseries] at (-0.15,-0.85) {2024};
+\fill[fblue] (0.000,-1.16) rectangle (3.667,-0.54);
+\node[text=white] at (1.833,-0.85) {33\%};
+\fill[forange] (3.667,-1.16) rectangle (7.333,-0.54);
+\node[text=white] at (5.500,-0.85) {33\%};
+\fill[fpale] (7.333,-1.16) rectangle (8.556,-0.54);
+\node[text=black] at (7.944,-0.85) {11\%};
+\fill[black!12] (8.556,-1.16) rectangle (11.000,-0.54);
+\node[text=black!70] at (9.778,-0.85) {22\%};
+\node[anchor=west, text=black!60] at (11.15,-0.85) {36 works};
+\node[anchor=east, font=\footnotesize\bfseries] at (-0.15,-1.70) {2025};
+\fill[fblue] (0.000,-2.01) rectangle (5.910,-1.39);
+\node[text=white] at (2.955,-1.70) {54\%};
+\fill[forange] (5.910,-2.01) rectangle (8.045,-1.39);
+\node[text=white] at (6.978,-1.70) {19\%};
+\fill[fpale] (8.045,-2.01) rectangle (9.851,-1.39);
+\node[text=black] at (8.948,-1.70) {16\%};
+\fill[black!12] (9.851,-2.01) rectangle (11.000,-1.39);
+\node[text=black!70] at (10.425,-1.70) {10\%};
+\node[anchor=west, text=black!60] at (11.15,-1.70) {67 works};
+\node[anchor=east, font=\footnotesize\bfseries] at (-0.15,-2.55) {2026};
+\fill[fblue] (0.000,-2.86) rectangle (5.211,-2.24);
+\node[text=white] at (2.605,-2.55) {47\%};
+\fill[forange] (5.211,-2.86) rectangle (6.368,-2.24);
+\node[text=white] at (5.789,-2.55) {11\%};
+\fill[fpale] (6.368,-2.86) rectangle (8.395,-2.24);
+\node[text=black] at (7.382,-2.55) {18\%};
+\fill[black!12] (8.395,-2.86) rectangle (11.000,-2.24);
+\node[text=black!70] at (9.697,-2.55) {24\%};
+\node[anchor=west, text=black!60] at (11.15,-2.55) {38 works};
+\fill[fblue] (0.00,0.6) rectangle (0.30,0.85);
+\node[anchor=west] at (0.36,0.72) {Ternary};
+\fill[forange] (2.50,0.6) rectangle (2.80,0.85);
+\node[anchor=west] at (2.86,0.72) {Binary};
+\fill[fpale] (5.00,0.6) rectangle (5.30,0.85);
+\node[anchor=west] at (5.36,0.72) {Mixed};
+\fill[black!12] (7.50,0.6) rectangle (7.80,0.85);
+\node[anchor=west] at (7.86,0.72) {No weight format};
 \end{tikzpicture}
 \end{document}

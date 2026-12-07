@@ -54,13 +54,13 @@ print(f"modality: text={text_dec} sys={sys_m} theory={theory_m} vlm={vlm_m} emb+
 
 # --------------------------------------------------------------------------- styles
 # fontSize 15 / strokeWidth 3 across nodes, to match the rest of the figure set.
-S_ROOT = "rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;fontColor=#ffffff;strokeColor=#111827;fontSize=15;strokeWidth=3;fontStyle=1;"
-S_AXIS = "rounded=1;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;fontSize=15;strokeWidth=3;fontStyle=1;"
-S_SEC = "rounded=1;whiteSpace=wrap;html=1;fillColor=#6b7280;fontColor=#ffffff;strokeColor=#4b5563;fontSize=15;strokeWidth=3;fontStyle=1;dashed=1;"
-S_LEAF = "rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=15;strokeWidth=3;align=left;spacingLeft=8;"
-S_SLEAF = "rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#9ca3af;fontSize=15;strokeWidth=3;align=left;spacingLeft=8;fontColor=#374151;"
-S_LEAF_G = "rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#6b7280;fontSize=15;strokeWidth=3;align=left;spacingLeft=8;"
-S_BADGE = "shape=note;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=15;strokeWidth=3;align=left;spacingLeft=6;size=10;"
+S_ROOT = "rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;fontColor=#ffffff;strokeColor=#111827;fontSize=18;strokeWidth=3;fontStyle=1;"
+S_AXIS = "rounded=1;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;fontSize=18;strokeWidth=3;fontStyle=1;"
+S_SEC = "rounded=1;whiteSpace=wrap;html=1;fillColor=#6b7280;fontColor=#ffffff;strokeColor=#4b5563;fontSize=18;strokeWidth=3;fontStyle=1;dashed=1;"
+S_LEAF = "rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontSize=18;strokeWidth=3;align=left;spacingLeft=8;"
+S_SLEAF = "rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#9ca3af;fontSize=18;strokeWidth=3;align=left;spacingLeft=8;fontColor=#374151;"
+S_LEAF_G = "rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#6b7280;fontSize=18;strokeWidth=3;align=left;spacingLeft=8;"
+S_BADGE = "shape=note;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontSize=18;strokeWidth=3;align=left;spacingLeft=6;size=10;"
 S_EDGE = "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#9ca3af;exitX=1;exitY=0.5;entryX=0;entryY=0.5;"
 S_EDGE_D = S_EDGE + "dashed=1;"
 S_TITLE = "text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#6b7280;"
@@ -85,9 +85,9 @@ def edge(cid, src, tgt, style=S_EDGE):
 
 
 # geometry columns
-XA, WA = 300, 230          # axis column
-XL, WL = 600, 360          # leaf column
-XS, WS = 1000, 340         # sub-leaf column
+XA, WA = 290, 250          # axis column
+XL, WL = 560, 660          # leaf column
+XS, WS = 1255, 440         # sub-leaf column
 HL, PITCH = 30, 44         # leaf height / vertical pitch
 
 # ---- data: (axis label, [(leaf text, [subleaf texts])]) --------------------
@@ -119,12 +119,12 @@ axes = [
         ("subset: + 3-bit KV cache   n = 2", []),
     ]),
     ("4  Optimization mechanism", [
-        ("scaled STE + minor variants  (absmean / absmax / median)   ~20", []),
-        ("STE as object of study: curvature / trust-region / zeroth-order   ~6", []),
-        ("distillation-driven  (logit, attention, feature, autoregressive)   ~13", []),
-        ("reconstruction / calibration PTQ  (salient weights, Hessian)   ~16", []),
+        ("scaled STE + minor variants  (absmean / absmax / median)   ~21", []),
+        ("STE as object of study: curvature / trust-region / zeroth-order   ~5", []),
+        ("distillation-driven  (logit, attention, feature, autoregressive)   ~14", []),
+        ("reconstruction / calibration PTQ  (salient weights, Hessian)   ~23", []),
         ("rotation / incoherence  (Hadamard, butterfly, Walsh)   ~7", []),
-        ("decomposition / factorization  (low-rank, binary factors)   ~10", []),
+        ("decomposition / factorization  (low-rank, binary factors)   ~11", []),
         ("stochastic rounding, no STE, no shadow weight   1", []),
         ("sparsity-coupled  (N:M, top-K, 3:4)   ~5", []),
     ]),
@@ -207,12 +207,12 @@ for sid, text, sy, parent in sub_rows:
     edge(f"e-{parent}-{sid}", parent, sid)
 
 badge_y = axis_ids[4][2] + 60
-node("badge5", f"{coae_ct} works co-design all three layers\n(algorithm + kernel + hardware)", S_BADGE, XA - 6, badge_y, WA + 12, 44)
+node("badge5", f"{coae_ct} works co-design all three layers\n(algorithm + kernel + hardware)", S_BADGE, XA - 6, badge_y, WA + 12, 70)
 edge("e-axis4-badge5", "axis4", "badge5", S_EDGE + "dashed=1;")
 
 lg_y = total_h - 4
-node("lg1", "primary axis  (all works classified)", S_AXIS, 40, lg_y, 250, 26)
-node("lg2", "secondary cut  (modality)", S_SEC, 310, lg_y, 210, 26)
+node("lg1", "primary axis  (all works classified)", S_AXIS, 40, lg_y, 400, 32)
+node("lg2", "secondary cut  (modality)", S_SEC, 460, lg_y, 300, 32)
 
 page_w = XS + WS + 60
 page_h = int(total_h + 60)

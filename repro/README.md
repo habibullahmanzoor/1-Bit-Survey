@@ -51,6 +51,21 @@ perplexity to 12.99 and HellaSwag to 62.4%. The released weights are sound; the 
 `tokenizer.ggml.pre` field is a separate, minor issue. That doc also rebuts the
 "corrupt re-upload" reading of the checkpoint's 1,187,801,280-byte size (issue #608).
 
+## Revised experiments (these produce the numbers in Section 10)
+
+Plans are in `../protocol/revision-*-plan.md`. Run from `repro/`.
+
+| step | run | analyse | output |
+|---|---|---|---|
+| Matched Spectra models, four sizes | `run_revision_spectra.py` | `analysis_revision_accuracy.py` | `tables/revision-accuracy.*` |
+| Accuracy of the timed GGUF files | `scorer/build.sh`, `run_gguf_accuracy.py` | `analysis_gguf_accuracy.py`, `analysis_gguf_agreement.py` | `tables/gguf-*` |
+| Speed and memory, pinned cores | `make_bitnet_q8emb.py`, `run_efficiency_revision.py`, `run_efficiency_controlled.py` | `analysis_efficiency_revision.py` | `logs/rev_eff_pinned/`, `tables/revision-efficiency.*` |
+
+`logs/rev_eff/` holds the earlier rounds under default scheduling, which proved
+unrepeatable. The speed figures in the paper come from `logs/rev_eff_pinned/`. The energy
+scripts and notes in this folder are kept for the record; the paper reports no energy
+results of ours. Local user names in log file paths are replaced by `user`.
+
 ## Reporting
 `analysis.py` emits our numbers beside published ones (from `../data/inventory.csv` +
 `../papers/_web/*`), with signed deltas, and the reproducibility-audit table. Commit

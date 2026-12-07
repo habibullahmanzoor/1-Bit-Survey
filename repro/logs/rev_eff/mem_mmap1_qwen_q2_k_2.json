@@ -1,0 +1,12 @@
+{
+ "peak_working_set_gib": 0.7004127502441406,
+ "peak_private_gib": 0.2705574035644531,
+ "peak_commit_gib": 0.2705841064453125,
+ "rc": 0,
+ "model": "qwen_q2_k",
+ "mmap": 1,
+ "repeat": 2,
+ "busy_before_pct": 4.015015505141179,
+ "quiet": true,
+ "file_gib": 0.7011742889881134
+}

@@ -2,9 +2,10 @@
 
 ## 7.1 The need for a software stack
 
-A ternary weight matrix stored at two bits already reduces memory traffic by roughly
-eight times relative to BF16, but a naive kernel still dequantizes to floating point and
-runs an ordinary matrix multiplication, capturing none of the arithmetic saving.
+Storing ternary weights in two bits already reduces memory traffic by about eight times
+compared with BF16. However, a simple kernel converts the weights back to floating point
+and runs an ordinary matrix multiplication, so it gains nothing from the cheaper
+arithmetic.
 Realizing the add-and-subtract inner product requires either bit-serial computation or
 lookup tables, and both need dedicated kernels. The dominant cost in ternary inference
 is the mixed-precision matrix multiplication of ternary weights against INT8
@@ -18,19 +19,17 @@ kernel packs ternary weights as two-bit integers with a shared scale and perform
 lossless integer inference. The TL1 and TL2 kernels are ternary lookup tables: TL1
 precomputes the products of a small block of ternary weights against the possible
 activation values and indexes into them, and TL2 refines the packing to reduce the
-spatial footprint of the table. Reported speedups over an FP16 baseline are 2.37 to 6.17
-times on x86 and 1.37 to 5.07 times on ARM, with energy reductions of 72% to 82% on
-x86 and 55% to 70% on ARM, and the headline demonstration is a 100B-parameter BitNet
-b1.58 model running at five to seven tokens per second, comparable to human reading
-speed, on a single CPU [Wang2024-1bitAIInfra]. A 2026 update adds parallel kernels with
-configurable tiling for a further 1.15 to 2.1 times [web-microsoftBitNet]. Independent
-CPU frameworks pursue the same goal by different means: Litespark uses hand-tuned SIMD
-code [Anon2026-Litespark], FairyFuse uses fused ternary kernels that avoid materializing
-intermediates [Zuo2026-FairyFuse], T-SAR repurposes the SIMD register file for
-in-register lookup-table generation with a small instruction-set change [Oh2025-TSAR],
-and RSR-core implements the Redundant Segment Reduction algorithm as production CPU and
-CUDA kernels, with a reported 62-times CPU speedup on ternary LLMs
-[Dehghankar2026-RSRcore]. A more general theoretical result gives an
+spatial footprint of the table. Compared with an FP16 baseline, the reported speedups are 2.37 to 6.17 times on x86 and
+1.37 to 5.07 times on ARM, and energy use falls by 72% to 82% on x86 and 55% to 70% on
+ARM. The main demonstration is a 100B-parameter BitNet b1.58 model running on a single CPU
+at five to seven tokens per second, which is close to human reading speed
+[Wang2024-1bitAIInfra]. A 2026 update adds parallel kernels with
+configurable tiling for a further 1.15 to 2.1 times [web-microsoftBitNet]. Other CPU frameworks pursue the same goal in different ways. Litespark uses hand-tuned
+SIMD code [Anon2026-Litespark]. FairyFuse uses fused ternary kernels that do not write out
+intermediate results [Zuo2026-FairyFuse]. T-SAR generates lookup tables inside the SIMD
+registers with a small change to the instruction set [Oh2025-TSAR]. RSR-core implements
+the Redundant Segment Reduction algorithm as CPU and CUDA kernels and reports a 62-times
+CPU speedup on ternary LLMs [Dehghankar2026-RSRcore]. A more general theoretical result gives an
 $O(n^2 / \log n)$ matrix-vector algorithm for binary and ternary matrices by
 preprocessing the fixed weight matrix into an index [Dehghankar2024-EfficientMatmul].
 
@@ -49,32 +48,41 @@ operation that GPUs are built for [Zhu2024-MatmulFree].
 
 Ternary weights change what the ideal processor looks like, and a first wave of designs
 explores the space. Lookup-table ASICs precompute partial products and index into them.
-Platinum uses offline-generated construction paths and adaptive bit-serial or
-ternary-weight execution, reporting a 73-times speedup over a spiking baseline and a
-2.15-times speedup over a 16-thread CPU implementation in under one square millimetre of
-chip area [Shan2025-Platinum]; TENET is a sparsity-aware, lookup-table-centric edge
+Platinum builds its lookup tables along paths prepared offline and switches between
+bit-serial and ternary-weight execution. In under one square millimetre of chip area, it
+reports a 73-times speedup over a spiking baseline and a 2.15-times speedup over a
+16-thread CPU implementation [Shan2025-Platinum]; TENET is a sparsity-aware, lookup-table-centric edge
 architecture [Anon2025-TENET]; and Vec-LUT vectorizes the table lookup for parallelism
-[Li2025-VecLUT]. Compute-in-ROM designs store the rarely updated ternary base model as
-standard-cell logic, exploiting the zero state to eliminate area for zero-valued
-weights, with an SRAM layer of low-rank adapters for on-device adaptation: BitROM
-targets billion-parameter models [Zhang2025-BitROM] and TOM reports 3,306 tokens per
-second on a BitNet-2B model with dynamic power gating of inactive ROM banks
-[Guan2026-TOM]. Processing-in-memory designs [Malekar2025-PIMLLM], [Ortega2024-PIMAI]
+[Li2025-VecLUT]. Compute-in-ROM designs store the ternary base model, which rarely changes, as fixed logic,
+and save area because zero weights need none. A small SRAM holds low-rank adapters for
+on-device adaptation. BitROM targets models with billions of parameters
+[Zhang2025-BitROM], and TOM reports 3,306 tokens per second on a BitNet-2B model,
+switching off ROM banks that are not in use [Guan2026-TOM]. Processing-in-memory designs [Malekar2025-PIMLLM], [Ortega2024-PIMAI]
 and edge-FPGA accelerators with table-lookup matrix multiplication for both the prefill
 and decode phases [Xu2025-TeLLMe], [Qiao2025-TeLLMev2], [Chen2025-TerEffic] complete the
 picture. The fault tolerance of compute-in-memory ternary LLMs, which can exploit the
 natural redundancy of the zero state, is itself a research topic.
 
+Other designs are not ternary-only. ADiP is a reconfigurable systolic array that multiplies
+eight-bit activations by eight-, four-, or two-bit weights and reports latency and energy
+gains on BitNet attention workloads [Abdelmaksoud2025-ADiP], and D-Legion scales the idea
+to many cores [Abdelmaksoud2026-DLegion]. SPARQLe splits each activation into a dense
+low half and a sparse high half, reporting 13.5% to 23.4% lower decode latency across a
+BitNet 3B and two Llama models [Parvathy2026-SPARQLe]. The 370M MatMul-free model has also
+been adapted to Intel's Loihi 2 neuromorphic processor, with preliminary throughput and
+energy gains [Abreu2025-Loihi2].
+
 ## 7.5 Summary of the systems corpus
 
-Three observations stand out. First, the CPU story is mature: several independent
-frameworks now beat FP16 by factors of two to six with lossless accuracy, and the claim
-that a capable model can run without a GPU is genuine. Second, the GPU and custom-silicon
-work is early: the accelerator papers report simulator or single-chip results rather
-than shipping parts, and no commercial processor exposes a ternary
-matrix-multiplication primitive. Third, only five works in the entire corpus co-design
+Three observations stand out. First, CPU support is mature. The reference stack reports speedups of about two to six
+times over FP16, with no loss of accuracy relative to the ternary model itself
+[Wang2025-BitNetCPP], and several other frameworks pursue the same goal. Capable models
+can run without a GPU, although our own measured speedup is at the low end of this range
+(Section 10.4). Second, work on GPUs and custom chips is at an early stage. The accelerator papers report
+results from simulators or single chips rather than products, and no commercial processor
+offers a ternary matrix-multiplication instruction. Third, only five works in the entire corpus co-design
 across algorithm, kernel, and hardware (Fig. [fig:systemsvenn]); the rest optimize one layer while assuming the
-others. Closing that gap, by building an add-and-subtract matrix-multiplication unit
-with a matching memory layout and instruction-set extension, co-designed with the
-training recipe, is the clearest systems opportunity (Section 11). Section 10 reports
+others. The clearest systems opportunity is to close this gap: to build an add-and-subtract
+matrix-multiplication unit with a matching memory layout and instruction-set extension,
+designed together with the training method (Section 11). Section 10 reports
 our own CPU measurements against the figures cited above.

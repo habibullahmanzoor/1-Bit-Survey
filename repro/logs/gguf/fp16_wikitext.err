@@ -1,0 +1,25 @@
+2026-12-02:03:32:02 INFO     [_cli.run:413] Selected Tasks: ['wikitext']
+2026-12-02:03:32:02 WARNING  [evaluator:184] pretrained=None appears to be an instruct or chat variant but chat template is not applied. Recommend setting `apply_chat_template`
+        (optionally `fewshot_as_multiturn`).
+2026-12-02:03:32:02 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-02:03:32:02 INFO     [evaluator:239] Initializing gguf-score model, with arguments: {'gguf': 'models/qwen2.5-1.5b-instruct.fp16.gguf', 'tokenizer': 'Qwen/Qwen2.5-1.5B-Instruct', 'threads': 8, 'max_length': 2048}
+2026-12-02:03:32:04 INFO     [evaluator:278] Using cache at logs/gguf/cache_fp16_wikitext_rank0.db
+2026-12-02:03:32:05 WARNING  [api.task:734] [Task: wikitext] metric word_perplexity is defined, but aggregation is not. using default aggregation=weighted_perplexity
+2026-12-02:03:32:05 WARNING  [api.task:746] [Task: wikitext] metric word_perplexity is defined, but higher_is_better is not. using default higher_is_better=False
+2026-12-02:03:32:05 WARNING  [api.task:734] [Task: wikitext] metric byte_perplexity is defined, but aggregation is not. using default aggregation=weighted_perplexity
+2026-12-02:03:32:05 WARNING  [api.task:746] [Task: wikitext] metric byte_perplexity is defined, but higher_is_better is not. using default higher_is_better=False
+2026-12-02:03:32:05 WARNING  [api.task:734] [Task: wikitext] metric bits_per_byte is defined, but aggregation is not. using default aggregation=bits_per_byte
+2026-12-02:03:32:05 WARNING  [api.task:746] [Task: wikitext] metric bits_per_byte is defined, but higher_is_better is not. using default higher_is_better=False
+Using the latest cached version of the dataset since EleutherAI/wikitext_document_level couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at C:\Users\user\.cache\huggingface\datasets\EleutherAI___wikitext_document_level\wikitext-2-raw-v1\0.0.0\647234772b9554e208af6c826f23b99e3cac88c8 (last modified on Fri Sep  4 20:35:02 2026).
+2026-12-02:03:32:05 INFO     [evaluator_utils:472] Selected tasks:
+2026-12-02:03:32:05 INFO     [evaluator_utils:506] Task: wikitext (wikitext\wikitext.yaml)
+2026-12-02:03:32:05 WARNING  [evaluator:335] Overwriting default num_fewshot of wikitext from None to 0
+2026-12-02:03:32:05 INFO     [api.task:312] Building contexts for wikitext on rank 0...
+  0%|          | 0/62 [00:00<?, ?it/s]100%|██████████| 62/62 [00:00<00:00, 665.17it/s]
+2026-12-02:03:32:05 INFO     [evaluator:589] Running loglikelihood_rolling requests
+2026-12-02:03:32:05 INFO     [api.model:305] Loading 'loglikelihood_rolling' responses from cache 'logs/gguf/cache_fp16_wikitext_rank0.db' where possible...
+Checking cached requests:   0%|          | 0/62 [00:00<?, ?it/s]Checking cached requests: 100%|██████████| 62/62 [00:00<00:00, 1683.39it/s]
+2026-12-02:03:32:05 INFO     [api.model:329] Cached requests: 0, Requests remaining: 62
+  0%|          | 0/62 [00:00<?, ?it/s] 21%|██        | 13/62 [00:00<00:00, 128.80it/s] 53%|█████▎    | 33/62 [00:00<00:00, 165.47it/s] 81%|████████  | 50/62 [00:00<00:00, 166.13it/s]100%|██████████| 62/62 [00:00<00:00, 170.65it/s]
+2026-12-02:04:04:48 INFO     [loggers.evaluation_tracker:247] Saving results aggregated
